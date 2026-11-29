@@ -146,6 +146,7 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
   .family figure { margin: 0; }
   .family img { display: block; width: 100%; height: auto; border-radius: 10px; }
   .family figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+  .family + .family { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
 
   /* Rules */
   .rules { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; border-top: 1px solid var(--rule); }
@@ -307,6 +308,16 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
         <figcaption>Her wallet on Celo, cropped to remove her number. <a href="https://celoscan.io/address/0x70Db9413327F370098DE8061BFd377b692De30E5#tokentxns">See it on Celoscan</a>.</figcaption>
       </figure>
     </div>
+    <div class="family">
+      <div>
+        <blockquote>“Yo bro, I just got the data fee. Thank you so much”</blockquote>
+        <cite><b>Gbolahan</b>, AJ's brother, on Telegram on 29 November, after the agent paid his data on its own. Shared with his permission.</cite>
+      </div>
+      <figure>
+        <img src="evidence/gbolahan-data-received.jpg" width="432" height="194" loading="lazy" alt="Gbolahan's wallet showing 2,000 cNGN, with his message: Yo bro, I just got the data fee. Thank you so much">
+        <figcaption>His wallet on Celo. <a href="https://celoscan.io/address/0x456ce57362fBCF46138356f101AaB2e419F69812#tokentxns">See it on Celoscan</a>.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="rules" aria-labelledby="h-rules">
@@ -326,6 +337,7 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
       <dl class="facts">
         <div><dt>Agent wallet</dt><dd><a class="mono" id="agent-link" href="https://celoscan.io/address/0x2E5b3E46Db5d842EF5be17867900C428E635eB51">0x2E5b…eB51</a><button class="copy" type="button" id="agent-copy" data-copy="0x2E5b3E46Db5d842EF5be17867900C428E635eB51" aria-label="Copy wallet address"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></div>
         <div><dt>ERC-8004 identity</dt><dd id="agent-id"><a href="https://celoscan.io/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/10136">Agent #10136</a></dd></div>
+        <div><dt>Self Agent ID</dt><dd><a href="https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237">#237</a>, one verified person behind the agent</dd></div>
         <div><dt>Attribution tag</dt><dd><span class="mono">celo_10e86a43fdc3</span><button class="copy" type="button" data-copy="celo_10e86a43fdc3" aria-label="Copy attribution tag"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></div>
         <div><dt>Where the money sits</dt><dd>In the agent wallet</dd></div>
         <div><dt>Key held by</dt><dd>AJ and the agent</dd></div>
