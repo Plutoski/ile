@@ -70,14 +70,14 @@ export function renderPage(html: string, household: Household, ledger: Ledger, i
     ? `delivered so far.${esc(cost)} Next is <b>${esc(next.b.label.toLowerCase())} for ${esc(nextWho)}</b> on ${dayMonth(next.due)}.`
     : `delivered. Every bill this cycle is paid.${esc(cost)}`);
 
-  const agentNo = identity?.agentId ?? "10136";
+  const agentNo = identity?.agentId;
   const proof: string[] = [];
   const last = payments[0];
   if (last?.txs.transfer) {
     proof.push(link(`${CELOSCAN}/tx/${last.txs.swap}`, "Swap on Textile"));
     proof.push(link(`${CELOSCAN}/tx/${last.txs.transfer}`, "Delivered to " + (person(last.recipientId)?.name ?? short(last.recipient))));
   }
-  proof.push(link(`${CELOSCAN}/nft/${REGISTRY}/${agentNo}`, `ERC-8004 agent #${agentNo}`));
+  if (agentNo) proof.push(link(`${CELOSCAN}/nft/${REGISTRY}/${agentNo}`, `ERC-8004 agent #${agentNo}`));
   if (identity?.selfAgentId) {
     proof.push(link(`${CELOSCAN}/nft/${identity.selfRegistry ?? SELF_REGISTRY}/${identity.selfAgentId}`, `Self Agent ID #${identity.selfAgentId}`));
   }

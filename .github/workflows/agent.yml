@@ -45,6 +45,9 @@ jobs:
           AGENT_PRIVATE_KEY: ${{ secrets.AGENT_PRIVATE_KEY }}
           RPC_URL: ${{ vars.RPC_URL || 'https://forno.celo.org' }}
           GAS_IN_USDT: ${{ vars.GAS_IN_USDT || 'false' }}
+          # Only set in a fork that runs Ilé for another family; Ilé itself leaves them unset.
+          AGENT_ADDRESS: ${{ vars.AGENT_ADDRESS }}
+          ATTRIBUTION_CODE: ${{ vars.ATTRIBUTION_CODE }}
           COMMAND: ${{ inputs.command || 'run' }}
           ARG: ${{ inputs.arg }}
         run: |

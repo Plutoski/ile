@@ -1,4 +1,4 @@
-import type { Address } from "viem";
+import { getAddress, type Address } from "viem";
 
 /**
  * Fixed onchain facts for Celo mainnet. Every address here is checked
@@ -7,14 +7,18 @@ import type { Address } from "viem";
  */
 export const CHAIN_ID = 42220;
 
-/**
- * The one agent wallet for the whole event (Loops House scores are tied to it).
- * The agent refuses to start if its key belongs to any other address.
- */
-export const AGENT_ADDRESS: Address = "0x2E5b3E46Db5d842EF5be17867900C428E635eB51";
+/** A repository variable, if it is set and not empty. Lets someone run Ilé for their own family from a fork. */
+const fromEnv = (key: string): string | undefined => process.env[key]?.trim() || undefined;
 
-/** Loops House "Agents Open for Business" attribution code for this entry. */
-export const ATTRIBUTION_CODE = "celo_10e86a43fdc3";
+/**
+ * The agent wallet. The agent refuses to start if its key belongs to any other address.
+ * Ilé's own wallet unless a fork sets the AGENT_ADDRESS repository variable to its own.
+ */
+export const AGENT_ADDRESS: Address = getAddress(fromEnv("AGENT_ADDRESS") ?? "0x2E5b3E46Db5d842EF5be17867900C428E635eB51");
+
+/** The ERC-8021 attribution code added to every transaction: Ilé's Loops House code unless a fork sets its own. */
+export const ATTRIBUTION_CODE = fromEnv("ATTRIBUTION_CODE") ?? "celo_10e86a43fdc3";
+if (!/^[a-z0-9_]{1,32}$/.test(ATTRIBUTION_CODE)) throw new Error(`ATTRIBUTION_CODE "${ATTRIBUTION_CODE}" must be lowercase letters, digits and underscores`);
 
 export const TOKENS = {
   // fx-docs.textilecredit.com/protocol/address-book, loops.house event page

@@ -266,6 +266,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   /** Check every ledger transaction against the chain. Needs no key. */
   async verify() {
     const ledger = await loadLedger(LEDGER_FILE);
+    if (!ledger.agent || ledger.payments.length === 0) return log("no payments recorded yet; nothing to verify"); // a fresh fork
     const checks = await verifyLedger(makePublicClient(env("RPC_URL")), ledger);
     for (const c of checks) console.log(`${c.ok ? "ok  " : "FAIL"} ${c.billId.padEnd(20)} ${c.step.padEnd(9)} ${c.hash}${c.ok ? "" : `  ${c.problems.join("; ")}`}`);
     const bad = checks.filter((c) => !c.ok).length;

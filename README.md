@@ -4,7 +4,7 @@
 
 Ilé is an agent that pays a Nigerian family's household bills in naira from US dollars held abroad. The name is Yoruba for home. It holds USD₮ on Celo, and on the day each bill is due it buys the exact naira amount as cNGN on Textile FX and sends it to the family member, inside spending limits the sender sets.
 
-It is used by one real family: AJ in Calgary, paying bills for his sister Halimah, his brother Gbolahan and his cousin Eniola in Nigeria.
+It is used by one real family: AJ in Calgary, paying bills for his sister Halimah, his brother Gbolahan and his cousin Eniola in Nigeria. **Anyone can run it for their own family:** fork this repository and follow [RUN-YOUR-OWN.md](RUN-YOUR-OWN.md). It takes about 30 minutes, with no server and no code to write.
 
 - Live page: https://ile-family.pages.dev
 - Mirror: https://ile-docs.vercel.app
@@ -136,7 +136,7 @@ The fix has three parts:
 
 ```bash
 npm ci
-npm test                    # 224 tests: rules, schedules, tagging, swaps, recovery, crashes
+npm test                    # 238 tests: rules, schedules, tagging, swaps, recovery, crashes
 npm run agent -- status     # balances and what is due; needs AGENT_PRIVATE_KEY
 npm run agent -- run --dry-run   # prices every unpaid bill on Textile; moves nothing
 npm run agent -- run        # pays whatever is due
@@ -144,7 +144,7 @@ npm run agent -- pay <billId>
 npm run verify              # checks the ledger against the chain; needs no key
 ```
 
-`AGENT_PRIVATE_KEY` is the agent wallet's key. Set `GAS_IN_USDT=true` to pay gas in USD₮.
+`AGENT_PRIVATE_KEY` is the agent wallet's key. Set `GAS_IN_USDT=true` to pay gas in USD₮. To run it for another household, set `AGENT_ADDRESS` to that household's agent wallet; [RUN-YOUR-OWN.md](RUN-YOUR-OWN.md) walks through every step on GitHub.
 
 ## Repository map
 

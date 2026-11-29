@@ -176,6 +176,8 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
   .passed { margin-top: 1rem; }
 
   footer.wrap { padding-top: 4.5rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
+  footer .own { margin: 0 0 2.5rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line, rgba(0,0,0,.1)); color: var(--ink); font-size: 1.15rem; line-height: 1.5; max-width: 46rem; }
+  footer .own b { font-weight: 700; }
 
   .tabs { display: none; }
 
@@ -359,6 +361,7 @@ cd ile && npm ci && npm run verify</pre>
 </main>
 
 <footer class="wrap">
+  <p class="own"><b>Want this for your family?</b> Copy Ilé and set it up in about 30 minutes, with no server and no code. <a href="https://github.com/Plutoski/ile/blob/main/RUN-YOUR-OWN.md">Run Ilé for your own family</a>.</p>
   Built for Celo's Agents Open for Business hackathon, Stablecoin Corridors track. Quotes come from Textile FX. The official rate is the Central Bank of Nigeria's.
 </footer>
 
@@ -455,8 +458,8 @@ const periodOf = (bill, now) => (bill.schedule.kind === "monthly" ? lagosDate(no
     proof.push(link(CELOSCAN + "/tx/" + last.txs.swap, "Swap on Textile"));
     proof.push(link(CELOSCAN + "/tx/" + last.txs.transfer, "Delivered to " + (person(last.recipientId)?.name ?? short(last.recipient))));
   }
-  const agentNo = identity?.agentId ?? 10136;
-  proof.push(link(CELOSCAN + "/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/" + agentNo, "ERC-8004 agent #" + agentNo));
+  const agentNo = identity?.agentId;
+  if (agentNo) proof.push(link(CELOSCAN + "/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/" + agentNo, "ERC-8004 agent #" + agentNo));
   if (identity?.selfAgentId) proof.push(link(CELOSCAN + "/nft/" + (identity.selfRegistry ?? "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944") + "/" + identity.selfAgentId, "Self Agent ID #" + identity.selfAgentId));
   document.getElementById("f-proof").replaceChildren(...proof.map((a) => el("li", {}, a)));
   document.getElementById("f-count").textContent = `${paidCount} of ${bills.length}`;
