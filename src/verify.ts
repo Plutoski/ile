@@ -1,5 +1,6 @@
 import { fromDataSuffix } from "@celo/attribution-tags";
-import { TransactionNotFoundError, TransactionReceiptNotFoundError, getAddress, type Hash, type PublicClient } from "viem";
+import { getAddress, type Hash, type PublicClient } from "viem";
+import { lookupReceipt } from "./chain.js";
 import { ATTRIBUTION_CODE, TEXTILE, TOKENS } from "./config.js";
 import type { Ledger } from "./ledger.js";
 import { tokenFlows } from "./receipts.js";
@@ -11,7 +12,7 @@ export interface TxCheck { billId: string; step: string; hash: Hash; ok: boolean
  * succeeded, came from the agent, carries the attribution tag, and moved the
  * amounts the ledger says it did. Anyone can run this with no keys.
  */
-export async function verifyLedger(client: PublicClient, ledger: Ledger): Promise<TxCheck[]> {
+export async function verifyLedger(client: PublicClient, ledger: Ledger, waitMs = 1_500): Promise<TxCheck[]> {
   if (!ledger.agent) throw new Error("ledger has no agent address yet");
   const agent = getAddress(ledger.agent);
   const checks: TxCheck[] = [];
@@ -21,15 +22,12 @@ export async function verifyLedger(client: PublicClient, ledger: Ledger): Promis
     for (const [step, hash] of steps) {
       const problems: string[] = [];
       // Only "not found" counts as a failed check; any other error (an RPC outage) stops the run instead of blaming the ledger.
-      const found = await Promise.all([client.getTransaction({ hash }), client.getTransactionReceipt({ hash })]).catch((e: unknown) => {
-        if (e instanceof TransactionNotFoundError || e instanceof TransactionReceiptNotFoundError) return null;
-        throw e;
-      });
-      if (!found) {
-        checks.push({ billId: p.billId, step, hash, ok: false, problems: ["transaction not found on chain"] });
+      const receipt = await lookupReceipt(client, hash, waitMs);
+      if (receipt === null || receipt === "pending") {
+        checks.push({ billId: p.billId, step, hash, ok: false, problems: [receipt ? "not mined yet" : "transaction not found on chain"] });
         continue;
       }
-      const [tx, receipt] = found;
+      const tx = await client.getTransaction({ hash });
       if (receipt.status !== "success") problems.push("reverted");
       if (getAddress(tx.from) !== agent) problems.push(`sent by ${tx.from}, not the agent`);
       const tag = fromDataSuffix(tx.input);

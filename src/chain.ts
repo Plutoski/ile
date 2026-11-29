@@ -1,6 +1,6 @@
 import { withAttribution } from "@celo/attribution-tags";
 import {
-  TransactionReceiptNotFoundError, createPublicClient, createWalletClient, custom, erc20Abi, http, keccak256,
+  TransactionNotFoundError, TransactionReceiptNotFoundError, createPublicClient, createWalletClient, custom, erc20Abi, http, keccak256,
   type Address, type Hash, type Hex, type LocalAccount, type PublicClient, type TransactionReceipt, type Transport,
 } from "viem";
 import { celo } from "viem/chains";
@@ -48,6 +48,33 @@ export interface ChainOptions {
   gasInUsdt?: boolean;
 }
 
+/**
+ * A transaction's receipt, read so that a node with gaps in its history cannot make a mined transaction look lost.
+ * forno.celo.org balances across nodes, and some answer "no receipt" for older mined transactions. So "not on
+ * chain" is only returned when three answers miss the transaction itself and none showed it mined; a transaction
+ * that is mined but whose receipt never comes back is an error, so callers stop instead of redoing it.
+ */
+export async function lookupReceipt(client: PublicClient, hash: Hash, waitMs = 1_500, tries = 6): Promise<TransactionReceipt | "pending" | null> {
+  let missing = 0, seenMined = false;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      return await client.getTransactionReceipt({ hash });
+    } catch (e) {
+      if (!(e instanceof TransactionReceiptNotFoundError)) throw e;
+    }
+    const tx = await client.getTransaction({ hash }).catch((e: unknown) => {
+      if (e instanceof TransactionNotFoundError) return null;
+      throw e;
+    });
+    if (tx && tx.blockNumber === null && !seenMined) return "pending";
+    if (tx?.blockNumber != null) seenMined = true;
+    // Once any node has shown it mined, it is never reported lost.
+    if (!tx && !seenMined && ++missing >= 3) return null;
+    if (i < tries) await new Promise((r) => setTimeout(r, waitMs));
+  }
+  throw new Error(`${hash} is on chain, but no node returned its receipt; nothing was redone, the next run checks again`);
+}
+
 export function makePublicClient(rpcUrl = DEFAULT_RPC_URL): PublicClient {
   return createPublicClient({ chain: celo, transport: http(rpcUrl, { retryCount: 3, timeout: 30_000 }) }) as PublicClient;
 }
@@ -55,6 +82,7 @@ export function makePublicClient(rpcUrl = DEFAULT_RPC_URL): PublicClient {
 export function makeChain({ account, rpcUrl = DEFAULT_RPC_URL, transport, gasInUsdt = false }: ChainOptions) {
   const conn = transport ?? http(rpcUrl, { retryCount: 3, timeout: 30_000 });
   const publicClient = createPublicClient({ chain: celo, transport: conn, pollingInterval: transport ? 10 : undefined }) as PublicClient;
+  const receiptWaitMs = transport ? 1 : 1_500;
 
   // The wallet's connection reports each signed transaction's hash just before it goes out.
   // A node can accept a transaction and then fail to answer; the hash is on record either way.
@@ -109,16 +137,8 @@ export function makeChain({ account, rpcUrl = DEFAULT_RPC_URL, transport, gasInU
   };
 
   const receiptOf = async (hash: Hash, token: Address): Promise<TxOutcome | null> => {
-    let receipt = receipts.get(hash);
-    for (let attempt = 1; !receipt && attempt <= 3; attempt++) {
-      try {
-        receipt = await publicClient.getTransactionReceipt({ hash });
-      } catch (e) {
-        if (!(e instanceof TransactionReceiptNotFoundError)) throw e;
-        if (attempt < 3) await new Promise((r) => setTimeout(r, 2_000));
-      }
-    }
-    if (!receipt) return null;
+    const receipt = receipts.get(hash) ?? await lookupReceipt(publicClient, hash, receiptWaitMs);
+    if (!receipt || receipt === "pending") return null; // not landed (yet)
     return { ok: receipt.status === "success", received: tokenFlows(receipt.logs, token, account.address).received };
   };
 
