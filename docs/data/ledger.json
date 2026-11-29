@@ -21,6 +21,32 @@
       "status": "paid",
       "createdAt": "2026-11-25T23:09:52.429Z",
       "updatedAt": "2026-11-25T23:09:54.573Z"
+    },
+    {
+      "billId": "gbolahan-data",
+      "period": "once",
+      "recipientId": "gbolahan",
+      "recipient": "0x456ce57362fBCF46138356f101AaB2e419F69812",
+      "amountNgn": 2000,
+      "usdtSpent": "1387859",
+      "usdtFee": "277",
+      "cngnAmount": "2000000000",
+      "rate": 1441.0685811743124,
+      "referenceRate": 1359.9235745199999,
+      "rfqId": "rfq_FOVrgl9jJn2My8Ie",
+      "txs": {
+        "approve": "0x69c3ef52702554ae58a1c558d21ed88c2f5e992ae6b7bf25d06b5be1448f3649",
+        "swap": "0x796d692ab47f76591d1ea4139473f93ed627443187e30aaf17f47a7ced74ac60",
+        "transfer": "0x20293fdd5a7355e725e84a64030752387b62f3882a00c53c6e34df75d1405e0f"
+      },
+      "status": "paid",
+      "createdAt": "2026-11-29T01:23:03.458Z",
+      "updatedAt": "2026-11-29T01:23:09.288Z",
+      "sentAt": {
+        "swap": "2026-11-29T01:23:03.694Z",
+        "transfer": "2026-11-29T01:23:08.676Z"
+      },
+      "transferNonce": 9
     }
   ],
   "decisions": [
@@ -31,5 +57,6 @@
       "action": "failed",
       "reason": "swap delivered 0 cNGN, expected 3000000000"
     }
-  ]
+  ],
+  "lastNonce": 10
 }
