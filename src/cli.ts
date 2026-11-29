@@ -256,7 +256,8 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
       self.readContract({ address: SELF.registry, abi: selfRegistryAbi, functionName: "getAgentId", args: [key] }),
     ]);
     if (!verified || id === 0n) return log("no Self Agent ID yet");
-    const identity = JSON.parse(await readFile(IDENTITY_FILE, "utf8"));
+    const identity = await readFile(IDENTITY_FILE, "utf8").then((t) => JSON.parse(t)).catch(() => ({}));
+    await mkdir(dirname(IDENTITY_FILE), { recursive: true });
     if (identity.selfAgentId !== id.toString()) {
       await writeFile(IDENTITY_FILE, JSON.stringify({ ...identity, selfAgentId: id.toString(), selfRegistry: SELF.registry }, null, 2) + "\n");
     }

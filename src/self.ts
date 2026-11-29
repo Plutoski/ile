@@ -15,7 +15,9 @@ export const SELF = {
   scope: "self-agent-id",
   disclosures: { minimumAge: 18, ofac: false, nationality: false, name: false, date_of_birth: false, gender: false, issuing_state: false },
   configIndex: 1, // minimumAge 18, no OFAC check
-  linkMinutes: 15, // the link sits in a public log, so it lapses soon after the run
+  // Shown to the person scanning. The signature itself has no expiry: until someone completes it, whoever scans the
+  // link first binds their passport to this agent. So it is used straight away, then spent by the registration.
+  linkMinutes: 15,
 };
 
 export const registryAbi = [

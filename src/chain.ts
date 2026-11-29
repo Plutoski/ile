@@ -50,41 +50,55 @@ export interface ChainOptions {
 
 /**
  * A transaction's receipt, read so that a node with gaps in its history cannot make a mined transaction look lost.
- * Some Celo nodes (forno's included) answer "no receipt" for older mined transactions, so each attempt asks every
- * node in turn. "Not on chain" is only returned when three rounds miss the transaction itself and no node showed it
- * mined; a transaction that is mined but whose receipt never comes back is an error, so callers stop instead of
- * redoing it.
+ * Some Celo nodes (forno's included) answer "no receipt" for older mined transactions, so each round asks every
+ * node. The first node is the main one. Another node's receipt is used only if it says the transaction succeeded
+ * and the main node's own block at that height contains the transaction; anything else is not trusted.
+ * "Not on chain" needs three rounds in which every node answered that the transaction does not exist. A mined
+ * transaction whose receipt cannot be read is an error, so callers stop instead of redoing it.
  */
 export async function lookupReceipt(clients: PublicClient | PublicClient[], hash: Hash, waitMs = 1_500, tries = 4): Promise<TransactionReceipt | "pending" | null> {
-  const nodes = Array.isArray(clients) ? clients : [clients];
-  let missing = 0, seenMined = false;
+  const [main, ...others] = Array.isArray(clients) ? clients : [clients];
+  const nodes = [main!, ...others];
+  let missing = 0, seenMined = false, seenPending = false;
+  const trusted = async (node: PublicClient, r: TransactionReceipt) => {
+    if (node === main) return true;
+    if (r.status !== "success") return false;
+    const block = await main!.getBlock({ blockNumber: r.blockNumber }).catch(() => null);
+    return !!block && block.hash === r.blockHash && block.transactions.includes(hash);
+  };
   for (let i = 1; i <= tries; i++) {
     let missingHere = 0;
-    for (const client of nodes) {
+    for (const node of nodes) {
       try {
-        return await client.getTransactionReceipt({ hash });
+        const r = await node.getTransactionReceipt({ hash });
+        if (await trusted(node, r)) return r;
+        seenMined = true; // a receipt exists, but this node's word alone is not enough
+        continue;
       } catch (e) {
         if (!(e instanceof TransactionReceiptNotFoundError)) { if (nodes.length === 1) throw e; continue; }
       }
-      const tx = await client.getTransaction({ hash }).catch((e: unknown) => {
+      const tx = await node.getTransaction({ hash }).catch((e: unknown) => {
         if (e instanceof TransactionNotFoundError) return null;
         if (nodes.length === 1) throw e;
-        return undefined; // this node failed; another can answer
+        return undefined; // this node failed; it counts as no answer
       });
-      if (tx?.blockNumber != null) seenMined = true;
       if (tx === null) missingHere++;
-      if (tx && tx.blockNumber === null && !seenMined) return "pending";
+      else if (tx?.blockNumber != null) seenMined = true;
+      else if (tx) seenPending = true;
     }
-    // Once any node has shown it mined, it is never reported lost.
-    if (missingHere === nodes.length && !seenMined && ++missing >= 3) return null;
+    // Decided only after asking every node this round (a node that errored gives no answer).
+    if (!seenMined && seenPending) return "pending";
+    if (!seenMined && missingHere === nodes.length && ++missing >= 3) return null;
     if (i < tries) await new Promise((r) => setTimeout(r, waitMs));
   }
-  throw new Error(`${hash} is on chain, but no node returned its receipt; nothing was redone, the next run checks again`);
+  throw new Error(seenMined
+    ? `${hash} is on chain, but no node returned a receipt the main node confirms; nothing was redone, the next run checks again`
+    : `${hash}: the nodes did not all answer; nothing was redone, the next run checks again`);
 }
 
-/** The main node plus the extra receipt nodes, for reads only. */
+/** The main node plus the extra receipt nodes, for reads only. They answer fast or not at all. */
 export function receiptReaders(main: PublicClient): PublicClient[] {
-  return [main, ...RECEIPT_RPC_URLS.map((url) => makePublicClient(url))];
+  return [main, ...RECEIPT_RPC_URLS.map((url) => createPublicClient({ chain: celo, transport: http(url, { retryCount: 1, timeout: 10_000 }) }) as PublicClient)];
 }
 
 export function makePublicClient(rpcUrl = DEFAULT_RPC_URL): PublicClient {

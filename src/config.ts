@@ -1,3 +1,4 @@
+import { codeFromRepo } from "@celo/attribution-tags";
 import { getAddress, type Address } from "viem";
 
 /**
@@ -14,10 +15,21 @@ const fromEnv = (key: string): string | undefined => process.env[key]?.trim() ||
  * The agent wallet. The agent refuses to start if its key belongs to any other address.
  * Ilé's own wallet unless a fork sets the AGENT_ADDRESS repository variable to its own.
  */
-export const AGENT_ADDRESS: Address = getAddress(fromEnv("AGENT_ADDRESS") ?? "0x2E5b3E46Db5d842EF5be17867900C428E635eB51");
+const ILE_AGENT: Address = "0x2E5b3E46Db5d842EF5be17867900C428E635eB51";
+export const AGENT_ADDRESS: Address = getAddress(fromEnv("AGENT_ADDRESS") ?? ILE_AGENT);
 
-/** The ERC-8021 attribution code added to every transaction: Ilé's Loops House code unless a fork sets its own. */
-export const ATTRIBUTION_CODE = fromEnv("ATTRIBUTION_CODE") ?? "celo_10e86a43fdc3";
+/**
+ * The ERC-8021 attribution code added to every transaction. Ilé uses its Loops House code. A fork running its own
+ * wallet gets a code made from its own repository name (or sets ATTRIBUTION_CODE), so its activity is never
+ * counted as Ilé's.
+ */
+export const ATTRIBUTION_CODE = fromEnv("ATTRIBUTION_CODE") ?? forkCode() ?? "celo_10e86a43fdc3";
+function forkCode(): string | undefined {
+  if (AGENT_ADDRESS === ILE_AGENT) return undefined; // Ilé itself, even if the variable names its own wallet
+  const repo = fromEnv("GITHUB_REPOSITORY");
+  if (!repo) throw new Error("AGENT_ADDRESS is set, so this is a fork: set ATTRIBUTION_CODE too (GitHub Actions makes one from the repository name)");
+  return codeFromRepo(repo);
+}
 if (!/^[a-z0-9_]{1,32}$/.test(ATTRIBUTION_CODE)) throw new Error(`ATTRIBUTION_CODE "${ATTRIBUTION_CODE}" must be lowercase letters, digits and underscores`);
 
 export const TOKENS = {

@@ -21,6 +21,19 @@ describe("running Ilé from a fork", () => {
     expect(c.ATTRIBUTION_CODE).toBe("celo_abc123");
   });
 
+  it("keeps Ilé's tag even if the variable is set to Ilé's own wallet", async () => {
+    const c = await load({ AGENT_ADDRESS: "0x2e5b3e46db5d842ef5be17867900c428e635eb51", ATTRIBUTION_CODE: "", GITHUB_REPOSITORY: "Plutoski/ile" });
+    expect(c.ATTRIBUTION_CODE).toBe("celo_10e86a43fdc3");
+  });
+
+  it("gives a fork without its own tag one made from its repository, never Ilé's", async () => {
+    const c = await load({ AGENT_ADDRESS: "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266", ATTRIBUTION_CODE: "", GITHUB_REPOSITORY: "someone/ile" });
+    expect(c.ATTRIBUTION_CODE).toMatch(/^celo_[0-9a-f]{12}$/);
+    expect(c.ATTRIBUTION_CODE).not.toBe("celo_10e86a43fdc3");
+    vi.unstubAllEnvs();
+    await expect(load({ AGENT_ADDRESS: "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266", ATTRIBUTION_CODE: "", GITHUB_REPOSITORY: "" })).rejects.toThrow(/set ATTRIBUTION_CODE/);
+  });
+
   it("refuses a mistyped wallet or tag instead of running with it", async () => {
     await expect(load({ AGENT_ADDRESS: "0x123" })).rejects.toThrow(/invalid/);
     vi.unstubAllEnvs();

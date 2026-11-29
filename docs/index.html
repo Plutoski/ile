@@ -31,7 +31,9 @@ const GH = "https://raw.githubusercontent.com/Plutoski/ile/main/";
 async function get(url) {
   try { const r = await fetch(url, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch { return null; }
 }
-const load = async (name, ghPath) => (await get("data/" + name)) ?? (await get(GH + ghPath + "?t=" + Math.floor(Date.now() / 60000)));
+// The GitHub fallback is Ilé's own repository, so only Ilé's own sites use it; a fork shows only its own data.
+const OWN = ["ile-family.pages.dev", "ile-docs.vercel.app", "plutoski.github.io"].includes(location.hostname);
+const load = async (name, ghPath) => (await get("data/" + name)) ?? (OWN ? await get(GH + ghPath + "?t=" + Math.floor(Date.now() / 60000)) : null);
 const DATA = Promise.all([load("household.json", "household.json"), load("ledger.json", "data/ledger.json"), load("identity.json", "data/identity.json")]);
 </script>
 <style>
@@ -338,9 +340,9 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
     <div class="verify">
       <dl class="facts">
         <div><dt>Agent wallet</dt><dd><a class="mono" id="agent-link" href="https://celoscan.io/address/0x2E5b3E46Db5d842EF5be17867900C428E635eB51">0x2E5b…eB51</a><button class="copy" type="button" id="agent-copy" data-copy="0x2E5b3E46Db5d842EF5be17867900C428E635eB51" aria-label="Copy wallet address"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></div>
-        <div><dt>ERC-8004 identity</dt><dd id="agent-id"><a href="https://celoscan.io/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/10136">Agent #10136</a></dd></div>
-        <div><dt>Self Agent ID</dt><dd><a href="https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237">#237</a>, one verified person behind the agent</dd></div>
-        <div><dt>Attribution tag</dt><dd><span class="mono">celo_10e86a43fdc3</span><button class="copy" type="button" data-copy="celo_10e86a43fdc3" aria-label="Copy attribution tag"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></div>
+        <div><dt>ERC-8004 identity</dt><dd id="agent-id"><a href="https://celoscan.io/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/10136" rel="noopener">Agent #10136</a></dd></div>
+        <div><dt>Self Agent ID</dt><dd id="self-id"><a href="https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237" rel="noopener">#237</a>, one verified person behind the agent</dd></div>
+        <div><dt>Attribution tag</dt><dd id="tag"><span class="mono">celo_10e86a43fdc3</span><button class="copy" type="button" data-copy="celo_10e86a43fdc3" aria-label="Copy attribution tag"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></dd></div>
         <div><dt>Where the money sits</dt><dd>In the agent wallet</dd></div>
         <div><dt>Key held by</dt><dd>AJ and the agent</dd></div>
         <div><dt>Network</dt><dd>Celo mainnet</dd></div>

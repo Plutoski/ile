@@ -41,6 +41,7 @@ jobs:
       - run: npm ci
 
       - name: Run agent
+        timeout-minutes: 15 # leaves time for the ledger to be saved even if a node hangs
         env:
           AGENT_PRIVATE_KEY: ${{ secrets.AGENT_PRIVATE_KEY }}
           RPC_URL: ${{ vars.RPC_URL || 'https://forno.celo.org' }}
@@ -58,6 +59,9 @@ jobs:
 
       - name: Commit ledger
         if: always()
+        env:
+          AGENT_ADDRESS: ${{ vars.AGENT_ADDRESS }}
+          ATTRIBUTION_CODE: ${{ vars.ATTRIBUTION_CODE }}
         run: |
           if [ ! -d data ]; then echo "no ledger yet"; exit 0; fi
           # Copy the data into the public site too, so the page loads it from its own server.
@@ -66,6 +70,8 @@ jobs:
           for f in data/ledger.json data/identity.json; do
             if [ -f "$f" ]; then cp "$f" docs/data/; fi
           done
+          # A fork with no identity yet must not fall back to Ilé's.
+          if [ ! -f docs/data/identity.json ]; then echo '{}' > docs/data/identity.json; fi
           # Write the figures into the page itself, so it reads right without JavaScript.
           npm run --silent agent -- render || echo "::warning::could not render the page; it still fills in with JavaScript"
           git add data docs/data docs/index.html

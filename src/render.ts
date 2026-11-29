@@ -1,4 +1,5 @@
 import { dueDateOf, lagosDate, periodOf, type Household } from "./household.js";
+import { ATTRIBUTION_CODE } from "./config.js";
 import type { Ledger, Payment } from "./ledger.js";
 
 /**
@@ -82,6 +83,11 @@ export function renderPage(html: string, household: Household, ledger: Ledger, i
     proof.push(link(`${CELOSCAN}/nft/${identity.selfRegistry ?? SELF_REGISTRY}/${identity.selfAgentId}`, `Self Agent ID #${identity.selfAgentId}`));
   }
   html = setInner(html, "f-proof", proof.map((a) => `<li>${a}</li>`).join(""));
+  html = setInner(html, "agent-id", agentNo ? link(`${CELOSCAN}/nft/${REGISTRY}/${agentNo}`, `Agent #${agentNo}`) : "Not registered yet");
+  html = setInner(html, "self-id", identity?.selfAgentId
+    ? `${link(`${CELOSCAN}/nft/${identity.selfRegistry ?? SELF_REGISTRY}/${identity.selfAgentId}`, `#${identity.selfAgentId}`)}, one verified person behind the agent`
+    : "Not set up");
+  html = setInner(html, "tag", `<span class="mono">${esc(ATTRIBUTION_CODE)}</span><button class="copy" type="button" data-copy="${esc(ATTRIBUTION_CODE)}" aria-label="Copy attribution tag"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>`);
   html = setInner(html, "f-count", `${shown.filter((s) => s.paid).length} of ${bills.length}`);
   html = setInner(html, "f-usd", `$${usd.toFixed(2)}`);
   if (usd > 0) html = setInner(html, "f-rate", `${ngn(totalNgn / usd)} per $`);

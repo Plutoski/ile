@@ -37,6 +37,14 @@ describe("writing the figures into the page", () => {
     expect(renderPage(once, household(), ledger, { agentId: "10136" }, NOW)).toBe(once);
   });
 
+  it("shows a fork's own identity, not Ilé's, before it registers", async () => {
+    const page = await readFile("docs/index.html", "utf8");
+    const html = renderPage(page, household(), emptyLedger(), null, NOW);
+    expect(html).toContain(`<dd id="agent-id">Not registered yet</dd>`);
+    expect(html).toContain(`<dd id="self-id">Not set up</dd>`);
+    expect(html).not.toMatch(/f-proof[^]*?#10136/);
+  });
+
   it("escapes household text, so a name cannot inject markup", async () => {
     const page = await readFile("docs/index.html", "utf8");
     const h = household();

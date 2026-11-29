@@ -17,3 +17,6 @@ jobs:
       - run: npm test
       # Rebuild every recorded payment from the chain: sender, attribution tag, amounts.
       - run: npm run verify
+        env:
+          AGENT_ADDRESS: ${{ vars.AGENT_ADDRESS }}
+          ATTRIBUTION_CODE: ${{ vars.ATTRIBUTION_CODE }}

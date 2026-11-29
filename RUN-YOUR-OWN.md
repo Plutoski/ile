@@ -38,7 +38,7 @@ In your fork on GitHub, open **Settings**, then **Secrets and variables**, then 
    |---|---|---|
    | `AGENT_ADDRESS` | The address from step 2 | The agent refuses to run if the key belongs to any other wallet. |
    | `GAS_IN_USDT` | `true` | Pays gas in USD₮, so the wallet needs no CELO. |
-   | `ATTRIBUTION_CODE` | Optional | Your own ERC-8021 code, if you have one. Without it, transactions carry Ilé's code. |
+   | `ATTRIBUTION_CODE` | Optional | Your own ERC-8021 code, if you have one. Without it, the agent makes one from your repository's name, so your payments are never counted as Ilé's. |
 
 ## 4. Describe your household
 
@@ -61,27 +61,30 @@ In your fork on GitHub, open **Settings**, then **Secrets and variables**, then 
 
    - `amountNgn` is the naira the person receives.
    - `maxUsdtPerPayout` and `maxUsdtPerMonth` cap what the agent can spend, in dollars, fee included.
-   - `maxSpreadPct` is how far below the official exchange rate the agent may go. If a quote is worse, it pays nothing that day.
+   - `maxSpreadPct` is how far below the official exchange rate the agent may go. If a quote is worse, the agent skips that bill and tries again on its next run, four hours later.
+   - A monthly bill whose day has already passed this month is paid on the agent's first run.
 
 3. Commit the change.
 4. Delete Ilé's records, so your agent starts with an empty ledger: `data/ledger.json`, `data/identity.json`, `docs/data/ledger.json` and `docs/data/identity.json`. Open each file, select the three-dot menu, then **Delete file**.
-5. In `docs/index.html`, delete the section that starts with `<section id="family"`, which holds AJ's family's messages. Then search the file for `AJ` and put your own name in its place. The figures on the page fill themselves in after your agent's first run.
+5. In `docs/index.html`, delete the section that starts with `<section id="family"`, which holds AJ's family's messages, and the link to `#family` in the menu near the top. Then search the file for `AJ` and put your own name in its place. The figures and identity rows fill themselves in after your agent's first run.
+6. Delete the `docs/evidence` folder (AJ's family's screenshots) and `.github/workflows/probe.yml`, which checks Ilé's own website.
 
 ## 5. Turn it on
 
 GitHub turns off scheduled workflows in a fork until you turn them on.
 
 1. Open the **Actions** tab and select **I understand my workflows, go ahead and enable them**.
-2. Select **agent** on the left, then **Run workflow**. Choose **dry-run** and run it.
+2. Select **agent** on the left. If GitHub says the scheduled workflow is disabled, select **Enable workflow**.
+3. Select **Run workflow**, choose **dry-run**, and run it.
 
    The dry run asks Textile FX for a real price for each unpaid bill and checks it against your limits. It sends nothing. Every bill should say `would pay at`. A bill that says `REFUSE` gives the reason.
-3. That's all. From now on, the agent runs every four hours and pays each bill on its date, Lagos time. Each run writes what it did to `data/ledger.json`.
+4. From then on, the agent runs every four hours and pays each bill on its date, Lagos time. Each run writes what it did to `data/ledger.json`. GitHub sometimes starts scheduled runs an hour or so late.
 
 ## 6. Optional: your public page and identity
 
 - **Page:** open **Settings**, then **Pages**. Under **Branch**, choose `main` and `/docs`, then save. Your page appears at `https://<your-username>.github.io/ile/` and shows every payment, with links to Celo.
-- **ERC-8004 identity:** edit `docs/agent.json` with your agent's name and page address. Then run the **agent** workflow with **register**, and put the address of your `agent.json` in **arg**.
-- **Self Agent ID:** run **self-link**, open the link in the run's log, and scan its QR code with the Self app within 15 minutes. Then run **self-status**.
+- **ERC-8004 identity:** in `docs/agent.json`, change the name, description, image and links to your own, and empty the `registrations` list (it holds Ilé's). Then run the **agent** workflow with **register**, and put the address of your `agent.json` in **arg**.
+- **Self Agent ID:** have the Self app ready with your passport first. Run **self-link**, open the link in the run's log, and scan its QR code straight away, then run **self-status**. The link sits in a public log, and until it is used, whoever scans it first would tie their passport to your agent.
 
 ## Good to know
 
