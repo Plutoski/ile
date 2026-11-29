@@ -46,6 +46,12 @@ export const USDT_FEE_ADAPTER: Address = "0x0E2A3e05bc9A16F5292A6170456A710cb89C
 
 export const DEFAULT_RPC_URL = "https://forno.celo.org";
 
+/**
+ * Extra public nodes asked for receipts when the main one has none. Some Celo nodes, forno's included, are missing
+ * receipts for older blocks (measured 29 Nov 2026: forno answered 3 of 9 lookups, ankr 9 of 9). Reads only.
+ */
+export const RECEIPT_RPC_URLS = ["https://rpc.ankr.com/celo", "https://celo.drpc.org"];
+
 export const EXPLORER_TX = (hash: string) => `https://celoscan.io/tx/${hash}`;
 
 /**

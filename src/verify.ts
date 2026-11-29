@@ -1,6 +1,6 @@
 import { fromDataSuffix } from "@celo/attribution-tags";
 import { getAddress, type Hash, type PublicClient } from "viem";
-import { lookupReceipt } from "./chain.js";
+import { lookupReceipt, receiptReaders } from "./chain.js";
 import { ATTRIBUTION_CODE, TEXTILE, TOKENS } from "./config.js";
 import type { Ledger } from "./ledger.js";
 import { tokenFlows } from "./receipts.js";
@@ -15,6 +15,7 @@ export interface TxCheck { billId: string; step: string; hash: Hash; ok: boolean
 export async function verifyLedger(client: PublicClient, ledger: Ledger, waitMs = 1_500): Promise<TxCheck[]> {
   if (!ledger.agent) throw new Error("ledger has no agent address yet");
   const agent = getAddress(ledger.agent);
+  const readers = waitMs > 0 ? receiptReaders(client) : [client];
   const checks: TxCheck[] = [];
 
   for (const p of ledger.payments) {
@@ -22,12 +23,13 @@ export async function verifyLedger(client: PublicClient, ledger: Ledger, waitMs 
     for (const [step, hash] of steps) {
       const problems: string[] = [];
       // Only "not found" counts as a failed check; any other error (an RPC outage) stops the run instead of blaming the ledger.
-      const receipt = await lookupReceipt(client, hash, waitMs);
+      const receipt = await lookupReceipt(readers, hash, waitMs);
       if (receipt === null || receipt === "pending") {
         checks.push({ billId: p.billId, step, hash, ok: false, problems: [receipt ? "not mined yet" : "transaction not found on chain"] });
         continue;
       }
-      const tx = await client.getTransaction({ hash });
+      const tx = await readers.reduce<Promise<Awaited<ReturnType<PublicClient["getTransaction"]>>>>(
+        (got, node) => got.catch(() => node.getTransaction({ hash })), Promise.reject(new Error("no node")));
       if (receipt.status !== "success") problems.push("reverted");
       if (getAddress(tx.from) !== agent) problems.push(`sent by ${tx.from}, not the agent`);
       const tag = fromDataSuffix(tx.input);

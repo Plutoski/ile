@@ -35,6 +35,15 @@ describe("reading a receipt from nodes with gaps", () => {
     await expect(lookupReceipt(node([false], ["missing", "mined", "missing", "missing", "mined", "missing"]), HASH, 0)).rejects.toThrow();
   });
 
+  it("asks the next node when one never has the receipt", async () => {
+    expect(await lookupReceipt([node([false], ["mined"]), node([true], ["mined"])], HASH, 0)).toBe(RECEIPT);
+  });
+
+  it("says not on chain only when every node misses the transaction", async () => {
+    expect(await lookupReceipt([node([false], ["missing"]), node([false], ["missing"])], HASH, 0)).toBeNull();
+    await expect(lookupReceipt([node([false], ["missing"]), node([false], ["mined"])], HASH, 0)).rejects.toThrow();
+  });
+
   it("reports a transaction still waiting in the mempool as pending", async () => {
     expect(await lookupReceipt(node([false], ["pending"]), HASH, 0)).toBe("pending");
   });
