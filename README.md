@@ -29,6 +29,8 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 
    The second bill ran on its own on 29 November: ₦2,000 of mobile data for Gbolahan ([swap](https://celoscan.io/tx/0x796d692ab47f76591d1ea4139473f93ed627443187e30aaf17f47a7ced74ac60), [transfer](https://celoscan.io/tx/0x20293fdd5a7355e725e84a64030752387b62f3882a00c53c6e34df75d1405e0f)). His reply on Telegram, with the 2,000 cNGN in his wallet: *"Yo bro, I just got the data fee. Thank you so much"* ([`docs/evidence/gbolahan-data-received.jpg`](docs/evidence/gbolahan-data-received.jpg)).
 
+   The third ran on its own on 1 December: ₦2,500 for Eniola's transport ([swap](https://celoscan.io/tx/0xc911f2bc962e99fa3a742258400a26f20834ecb028559a491ba08ed69c9eae80), [transfer](https://celoscan.io/tx/0xc56a6720bd441c0d9199a8b88851657a725635045446168944c407e41d11b03a)). Her reply, with the 2,500 cNGN in her wallet: *"I just got the money for transportation, thank you so much AJ"* ([`docs/evidence/eniola-transport-received.jpg`](docs/evidence/eniola-transport-received.jpg)).
+
 3. **Check it yourself, with no keys.** This rebuilds every payment in the ledger from the chain alone: who sent each transaction, whether it carries the tag, what went in and out of the swap, and what reached the recipient.
 
    ```bash
@@ -60,7 +62,7 @@ The household lives in one file, [`household.json`](household.json): who the rec
 |---|---|---|---|
 | Halimah, sister | Prepaid electricity top-up | ₦3,000 | 28 Nov. Paid 26 Nov, started by hand as the first live test |
 | Gbolahan, brother | Mobile data | ₦2,000 | 29 Nov. Paid 29 Nov by the scheduled run, with no one involved |
-| Eniola, cousin | Transport for the week | ₦2,500 | 1 Dec |
+| Eniola, cousin | Transport for the week | ₦2,500 | 1 Dec. Paid 1 Dec by the scheduled run |
 | Halimah | Market and household upkeep | ₦2,000 | 3 Dec |
 | Gbolahan | Airtime | ₦2,000 | 5 Dec |
 
@@ -105,8 +107,8 @@ Textile paid ₦1,440 per dollar. That matches Nigeria's street rate that week a
 **Working on mainnet**
 
 - ERC-8004 registration, tagged.
-- Two bills paid end to end and confirmed by the family: ₦3,000 to Halimah on 26 November, and ₦2,000 to Gbolahan on 29 November, paid by the scheduled run on its own.
-- Three more bills scheduled through 5 December. The agent pays each one when it falls due.
+- Three bills paid end to end, each confirmed by the person paid: ₦3,000 to Halimah on 26 November, ₦2,000 to Gbolahan on 29 November and ₦2,500 to Eniola on 1 December. The last two ran on schedule with no one involved.
+- Two more bills scheduled, on 3 and 5 December. The agent pays each one when it falls due.
 
 **The first payout failed halfway, and was finished safely.** On the first live run the swap succeeded. The agent then checked its cNGN balance to see what arrived, and the public Celo node answered from a server one block behind, so it saw nothing new. The agent refused to record a payment it could not confirm and stopped. The 3,000 cNGN stayed in the agent's own wallet. That failure is still in the public log.
 
