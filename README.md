@@ -96,6 +96,10 @@ These rules live in the agent's code, not in a smart contract.
 
 The family's dollars sit as USD₮ in the agent's own wallet on Celo, [`0x2E5b…eB51`](https://celoscan.io/address/0x2E5b3E46Db5d842EF5be17867900C428E635eB51). One private key can move them. AJ holds it, and the agent uses it from a GitHub Actions secret. AJ tops the wallet up when it runs low.
 
+## How the family spends the naira
+
+cNGN is a naira stablecoin, backed one to one by naira. In Nigeria it trades peer to peer for naira in a bank account. Each family member sells the cNGN on a P2P market and pays the bill from their own account. Ilé delivers the naira on the bill's date; the family member still makes the payment.
+
 ## What it costs
 
 On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. Sending the same money through a remittance service typically costs several percent in fees and rate margin.

@@ -149,6 +149,8 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
   .family img { display: block; width: 100%; height: auto; border-radius: 10px; }
   .family figcaption { margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted); }
   .family + .family { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
+  .spend { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line, rgba(0,0,0,.1)); font-size: 1.15rem; line-height: 1.5; max-width: 46rem; }
+  .spend b { font-weight: 700; }
 
   /* Rules */
   .rules { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; border-top: 1px solid var(--rule); }
@@ -332,6 +334,7 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
         <figcaption>Her wallet on Celo. <a href="https://celoscan.io/address/0x6b6A34783d132cF881EA7cD8092A6586F7Da464A#tokentxns">See it on Celoscan</a>.</figcaption>
       </figure>
     </div>
+    <p class="spend"><b>How the family spends it.</b> cNGN is a naira stablecoin, backed one to one by naira. In Nigeria it trades peer to peer for naira in a bank account, so each family member sells it on a P2P market and pays the bill from their own account.</p>
   </section>
 
   <section id="rules" aria-labelledby="h-rules">
