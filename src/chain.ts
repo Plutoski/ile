@@ -33,7 +33,7 @@ export interface ChainOps {
   transfer(token: Address, to: Address, amount: bigint, onSent?: OnSent, nonce?: number): Promise<Hash>;
   /** True once a mined transaction from the agent has used this nonce. */
   nonceUsed(nonce: number): Promise<boolean>;
-  /** How many of the agent's transactions are mined. */
+  /** How many transactions the agent has sent, counting broadcast ones not yet mined. */
   sentCount(): Promise<number>;
   /** The outcome of a transaction, or null if no node we reach has it yet. */
   receiptOf(hash: Hash, token: Address): Promise<TxOutcome | null>;
@@ -181,7 +181,8 @@ export function makeChain({ account, rpcUrl = DEFAULT_RPC_URL, transport, gasInU
     transfer: (token, to, amount, onSent, pinned) =>
       write((nonce) => wallet.writeContract({ address: token, abi: erc20Abi, functionName: "transfer", args: [to, amount], nonce, ...fee }), onSent, pinned),
     nonceUsed: async (nonce) => (await publicClient.getTransactionCount({ address: account.address, blockTag: "latest" })) > nonce,
-    sentCount: () => publicClient.getTransactionCount({ address: account.address, blockTag: "latest" }),
+    // "pending" counts transactions another run has broadcast but not yet mined, so the stale-ledger guard sees them.
+    sentCount: () => publicClient.getTransactionCount({ address: account.address, blockTag: "pending" }),
     receiptOf,
   };
   return { ...ops, publicClient, wallet, fee, confirm };

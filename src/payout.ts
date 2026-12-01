@@ -140,9 +140,10 @@ export async function payBill(bill: Bill, household: Household, deps: PayDeps): 
     }
 
     // A swap that can still land after the agent has written it off as "never landed" could be bought twice.
-    if (deadlineOf(firm.quote.orderDeadline) - now().getTime() > NEVER_LANDED_MS) {
+    const deadline = deadlineOf(firm.quote.orderDeadline);
+    if (!Number.isFinite(deadline) || deadline - now().getTime() > NEVER_LANDED_MS) {
       await deps.textile.cancel(firm.rfqId, firm.claimToken).catch(() => {});
-      return skip(`Textile's order stays valid until ${firm.quote.orderDeadline}, longer than the agent waits for a swap`);
+      return skip(`Textile's order stays valid until ${firm.quote.orderDeadline}, which is unreadable or longer than the agent waits for a swap`);
     }
 
     // Approve exactly what this swap needs. USD₮ refuses a non-zero to non-zero change, so reset first.
