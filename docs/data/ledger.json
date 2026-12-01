@@ -47,6 +47,32 @@
         "transfer": "2026-11-29T01:23:08.676Z"
       },
       "transferNonce": 9
+    },
+    {
+      "billId": "eniola-transport",
+      "period": "once",
+      "recipientId": "eniola",
+      "recipient": "0x6b6A34783d132cF881EA7cD8092A6586F7Da464A",
+      "amountNgn": 2500,
+      "usdtSpent": "1726332",
+      "usdtFee": "345",
+      "cngnAmount": "2500000000",
+      "rate": 1448.1571331586276,
+      "referenceRate": 1368.38870623,
+      "rfqId": "rfq_XJcvL-50TzlbzCWI",
+      "txs": {
+        "approve": "0xa23762c838a4b09eeb4995d3a9431d5af06bbbae08b398a60ae5c33e5a236b23",
+        "swap": "0xc911f2bc962e99fa3a742258400a26f20834ecb028559a491ba08ed69c9eae80",
+        "transfer": "0xc56a6720bd441c0d9199a8b88851657a725635045446168944c407e41d11b03a"
+      },
+      "status": "paid",
+      "createdAt": "2026-12-01T02:29:25.397Z",
+      "updatedAt": "2026-12-01T02:29:29.203Z",
+      "sentAt": {
+        "swap": "2026-12-01T02:29:25.664Z",
+        "transfer": "2026-12-01T02:29:28.542Z"
+      },
+      "transferNonce": 12
     }
   ],
   "decisions": [
@@ -58,5 +84,5 @@
       "reason": "swap delivered 0 cNGN, expected 3000000000"
     }
   ],
-  "lastNonce": 10
+  "lastNonce": 13
 }
