@@ -17,7 +17,7 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 
 ## For judges: five minutes
 
-1. **See the first real payment.** This is Halimah's ₦3,000 electricity top-up, paid on 26 November 2026, Lagos time:
+1. **See the first real payment.** This is Halimah's ₦3,000 electricity top-up. It was swapped at 23:57 on 25 November and delivered at 00:09 on 26 November, Lagos time:
 
    | Step | Transaction |
    |---|---|
@@ -40,17 +40,37 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 
 4. **Watch it run.** The agent runs on [GitHub Actions](https://github.com/Plutoski/ile/actions/workflows/agent.yml) every four hours and commits its ledger back to [`data/ledger.json`](data/ledger.json). Every run's log is public.
 
+### How Ilé meets the judging criteria
+
+The Stablecoin Corridors track scores four things equally.
+
+| Criterion | Evidence |
+|---|---|
+| Execution quality | Three bills paid on Celo mainnet, two of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 260 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
+| A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Textile's fee plus gas was about 0.17% of the first payment. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
+| Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: three Textile swaps and three cNGN transfers to three recipients, ₦7,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). Two more bills fall due on 3 and 5 December. |
+| A named user who got a real job done | AJ, who funds the wallet, and three recipients outside the team: Halimah, Gbolahan and Eniola. Each confirmed their payment with a message and a wallet screenshot, under *See that it arrived* below. They sold the cNGN for naira peer to peer and paid the bills. |
+
+### Words used here
+
+- **cNGN:** a naira stablecoin on Celo. One cNGN is backed by one naira.
+- **USD₮:** Tether's dollar stablecoin.
+- **Textile FX:** the exchange that turns USD₮ into cNGN. The agent asks it for a price (an RFQ, request for quote) and accepts a firm quote.
+- **Reactor:** Textile's swap contract. The agent approves only this contract to take its USD₮.
+- **Attribution tag:** a code added to each transaction's data (ERC-8021) so the hackathon can count it.
+- **ERC-8004 and Self Agent ID:** on-chain records of who the agent is and that a real person stands behind it.
+
 ### Track requirements
 
 | Requirement | Where |
 |---|---|
-| A tagged Textile FX conversion on Celo mainnet, in a listed corridor, used in the product flow | USD₮ to cNGN swap [0x7e96…5802](https://celoscan.io/tx/0x7e9690d4476337911440f899f30ac7597cc632e002b7f603f412e1fab1a65802), bought to pay a bill. It calls Textile's reactor, [`0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3`](https://celoscan.io/address/0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3), which Celoscan shows without a name |
+| A tagged Textile FX conversion on Celo mainnet, in a listed corridor, used in the product flow | USD₮ to cNGN swap [0x7e96…5802](https://celoscan.io/tx/0x7e9690d4476337911440f899f30ac7597cc632e002b7f603f412e1fab1a65802), bought to pay a bill. It calls Textile's reactor, [`0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3`](https://celoscan.io/address/0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3), which Celoscan shows without a name. Textile's API names this address in every firm quote, and the agent refuses a quote aimed at any other contract ([`src/payout.ts`](src/payout.ts)). |
 | A local-stablecoin payment that reaches a recipient outside the team | 3,000 cNGN to Halimah, [0x8ac5…d966](https://celoscan.io/tx/0x8ac50e58fa1f5e907cd0e9ccdc4b9b37da68e884e2ae1944c32f7f9a69afd966) |
 | An ERC-8004 identity, registered from the agent wallet | Agent #10136, [0xcaf4…3195](https://celoscan.io/tx/0xcaf4f0c291eb4d8808fd4ef40cc7ec67df85441f0a8197374a9ef1198e2d3195). The agent card is at [ile-family.pages.dev/agent.json](https://ile-family.pages.dev/agent.json), the address registered on chain, with a copy at [ile-docs.vercel.app/agent.json](https://ile-docs.vercel.app/agent.json) |
-| Recommended: Self Agent ID | [#237](https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237), owned by the agent wallet itself. The agent's key signed the challenge in GitHub Actions ([`src/self.ts`](src/self.ts)); AJ scanned his passport in the Self app. The wallet sent no transaction for it. |
+| Recommended: Self Agent ID | [#237](https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237), owned by the agent wallet itself. The agent's key signed the challenge in GitHub Actions ([`src/self.ts`](src/self.ts)); AJ scanned his passport in the Self app. The wallet sent no transaction for it. To check it, open the registry's [Read Contract tab](https://celoscan.io/address/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944#readContract) and call `getAgentId` with `0x0000000000000000000000002e5b3e46db5d842ef5be17867900c428e635eb51`, the agent's address padded to 32 bytes. It returns 237. `npm run agent -- self-status` does the same check. |
 | Attribution tag on every counted transaction | The tag is attached once, where the wallet client is built in [`src/chain.ts`](src/chain.ts). [`test/tagging.test.ts`](test/tagging.test.ts) proves approvals, swaps and transfers all carry it. |
 | No arbitrage, self-trading or maker activity | The agent only ever takes quotes, to pay bills |
-| Gas | Paid by the agent wallet itself, in USD₮ through Celo fee abstraction. No sponsored gas. |
+| Gas | Paid by the agent wallet itself, in USD₮ through Celo fee abstraction, when the `GAS_IN_USDT` setting is on. It was off for Eniola's payment on 1 December, so that one paid gas in CELO. No sponsored gas. |
 
 ## The job
 
@@ -69,7 +89,7 @@ The household lives in one file, [`household.json`](household.json): who the rec
 ## How one bill is paid
 
 1. **Is it due?** A bill is due once its date has arrived in Nigerian time, which is UTC+1, and the bill has not been paid for that period.
-2. **What is the rate?** The agent fetches the CBN's official USD/NGN rate from two free sources. If they disagree by more than 5%, it trusts neither and waits.
+2. **What is the rate?** The agent fetches the official USD/NGN rate from two free sources, [open.er-api.com](https://open.er-api.com/v6/latest/USD) and [fawazahmed0/currency-api](https://github.com/fawazahmed0/exchange-api). If they disagree by more than 5%, it trusts neither and waits.
 3. **Firm quote.** The agent asks Textile FX for a firm quote that delivers exactly the bill's naira amount. It proves control of its wallet with an EIP-712 signature.
 4. **Checks before any money moves.** The quote must be bound to the agent's wallet, point at Textile's reactor and nothing else, deliver the requested amount, stay under the per-bill and monthly caps, not be about to expire, and be no worse than the rate floor. If any check fails, the quote is cancelled, nothing moves, and the reason is written to the ledger.
 5. **Approve exactly what is needed.** USD₮ rejects changing one non-zero allowance to another, so a leftover allowance is reset to zero first. The approval is never unlimited.
@@ -78,7 +98,7 @@ The household lives in one file, [`household.json`](household.json): who the rec
 
 Each transaction's hash is saved the moment it is broadcast, before the agent waits for it to be mined. If a run stops at any point, the next run checks those hashes on chain before doing anything new. A swap that went through is only delivered, a swap that reverted is bought fresh, and a transfer that went through is marked paid without sending again. A recorded transaction with no receipt 30 minutes after it was sent is redone. A resent transfer reuses the first one's nonce, so if the first was only delayed, at most one of the two can land. As a last guard, the agent will not buy if its wallet already holds naira that no recorded payment explains.
 
-The agent is plain code with fixed rules. There is no language model in it.
+The agent is plain code with fixed rules. There is no language model in it. It still acts on its own: it holds its own key, decides when each bill is due, gets and checks a price, pays, and finishes any payment a crash left half done. Fixed rules mean it cannot be talked into spending money a different way.
 
 ## Rules it cannot break
 
@@ -102,9 +122,9 @@ cNGN is a naira stablecoin, backed one to one by naira. In Nigeria it trades pee
 
 ## What it costs
 
-On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. Sending the same money through a remittance service typically costs several percent in fees and rate margin.
+On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), via [this South African Reserve Bank paper](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
 
-Textile paid ₦1,440 per dollar. That matches Nigeria's street rate that week and is about 6% more than the CBN's official ₦1,360. Ilé gets the market rate; it does not beat it.
+Textile paid ₦1,440 per dollar, about 6% more than the official ₦1,360 the two rate sources gave. Ilé gets the market rate; it does not beat it.
 
 ## Status, including what went wrong
 
@@ -133,7 +153,7 @@ The fix has three parts:
 
 **Known limits**
 
-- **Cashing out.** cNGN on Celo cannot yet be withdrawn to a Nigerian bank through the local exchanges we checked. Busha's developer docs list cNGN deposits and withdrawals as unsupported. Quidax lists no Celo network for cNGN. Recipients hold cNGN in their wallets for now.
+- **Cashing out.** The family sells cNGN for naira peer to peer, then pays each bill from their bank account. They told AJ this; there is no screenshot of the sales. The exchanges we checked do not yet offer a direct cNGN-on-Celo withdrawal: Busha's developer docs list cNGN deposits and withdrawals as unsupported, and Quidax lists no Celo network for cNGN.
 - **MiniPay.** MiniPay would not complete phone verification for the family's Nigerian numbers during setup, so the recipients use MetaMask on Celo.
 - **The first payment has no stored reference rate.** The recovery step recorded it after the fact. Later payments store the official rate at quote time.
 - **One household.** The agent works with any household file. This entry serves one family.
@@ -142,7 +162,7 @@ The fix has three parts:
 
 ```bash
 npm ci
-npm test                    # 238 tests: rules, schedules, tagging, swaps, recovery, crashes
+npm test                    # 260 tests: rules, schedules, tagging, swaps, recovery, crashes
 npm run agent -- status     # balances and what is due; needs AGENT_PRIVATE_KEY
 npm run agent -- run --dry-run   # prices every unpaid bill on Textile; moves nothing
 npm run agent -- run        # pays whatever is due
