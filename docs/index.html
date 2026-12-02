@@ -342,7 +342,7 @@ const DATA = Promise.all([load("household.json", "household.json"), load("ledger
       <h2 id="h-rules">Rules it can't break</h2>
       <p>These are checked in the agent's code before any money moves. They are not enforced by a smart contract, but you can read every one in <a href="https://github.com/Plutoski/ile/tree/main/src">the source code</a>. If one fails, the agent cancels and nothing is sent.</p>
     </div>
-    <dl class="rules" id="rule-list"><div><dt>No bill costs more than $3</dt><dd>Counting Textile's fee. A dearer quote is cancelled.</dd></div><div><dt>No more than $10 a month</dt><dd>Across every bill in the Lagos calendar month.</dd></div><div><dt>Never more than 3% below the official rate</dt><dd>The CBN rate is read from two sources. If they disagree, nothing is paid.</dd></div><div><dt>Only the family's wallets</dt><dd>Naira goes only to the addresses in the household file.</dd></div><div><dt>Only Textile's contract</dt><dd>The agent approves and calls Textile's swap contract and nothing else, for the exact amount.</dd></div><div><dt>Never pays twice</dt><dd>Each step is saved before the next. A run that stops halfway is finished by the next one, not repeated.</dd></div></dl>
+    <dl class="rules" id="rule-list"><div><dt>No bill costs more than $3</dt><dd>Counting Textile's fee. A dearer quote is cancelled.</dd></div><div><dt>No more than $10 a month</dt><dd>Across every bill in the Lagos calendar month.</dd></div><div><dt>Never more than 3% below the official rate</dt><dd>The official rate comes from two public feeds that track the CBN. If they disagree, nothing is paid.</dd></div><div><dt>Only the family's wallets</dt><dd>Naira goes only to the addresses in the household file.</dd></div><div><dt>Only Textile's contract</dt><dd>The agent approves and calls Textile's swap contract and nothing else, for the exact amount.</dd></div><div><dt>Never pays twice</dt><dd>Each step is saved before the next. A run that stops halfway is finished by the next one, not repeated.</dd></div></dl>
   </section>
 
   <section id="verify" aria-labelledby="h-verify">
@@ -565,7 +565,7 @@ const periodOf = (bill, now) => (bill.schedule.kind === "monthly" ? lagosDate(no
   if (pol) {
     rule(`No bill costs more than $${pol.maxUsdtPerPayout}`, "Counting Textile's fee. A dearer quote is cancelled.");
     rule(`No more than $${pol.maxUsdtPerMonth} a month`, "Across every bill in the Lagos calendar month.");
-    rule(`Never more than ${pol.maxSpreadPct}% below the official rate`, "The CBN rate is read from two sources. If they disagree, nothing is paid.");
+    rule(`Never more than ${pol.maxSpreadPct}% below the official rate`, "The official rate comes from two public feeds that track the CBN. If they disagree, nothing is paid.");
   }
   rule("Only the family's wallets", "Naira goes only to the addresses in the household file.");
   rule("Only Textile's contract", "The agent approves and calls Textile's swap contract and nothing else, for the exact amount.");

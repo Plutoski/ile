@@ -125,7 +125,7 @@ export function renderPage(html: string, household: Household, ledger: Ledger, i
   const rules: [string, string][] = [
     [`No bill costs more than $${pol.maxUsdtPerPayout}`, "Counting Textile's fee. A dearer quote is cancelled."],
     [`No more than $${pol.maxUsdtPerMonth} a month`, "Across every bill in the Lagos calendar month."],
-    [`Never more than ${pol.maxSpreadPct}% below the official rate`, "The CBN rate is read from two sources. If they disagree, nothing is paid."],
+    [`Never more than ${pol.maxSpreadPct}% below the official rate`, "The official rate comes from two public feeds that track the CBN. If they disagree, nothing is paid."],
     ["Only the family's wallets", "Naira goes only to the addresses in the household file."],
     ["Only Textile's contract", "The agent approves and calls Textile's swap contract and nothing else, for the exact amount."],
     ["Never pays twice", "Each step is saved before the next. A run that stops halfway is finished by the next one, not repeated."],

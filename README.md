@@ -122,7 +122,7 @@ cNGN is a naira stablecoin, backed one to one by naira. In Nigeria it trades pee
 
 ## What it costs
 
-On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), via [this South African Reserve Bank paper](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
+On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), cited in [a paper by IIM Bangalore researchers for the South African Reserve Bank's cross-border payments conference](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
 
 Textile paid ₦1,440 per dollar, about 6% more than the official ₦1,360 the two rate sources gave. Ilé gets the market rate; it does not beat it.
 
