@@ -38,9 +38,11 @@ In your fork on GitHub, open **Settings**, then **Secrets and variables**, then 
    |---|---|---|
    | `AGENT_ADDRESS` | The address from step 2 | The agent refuses to run if the key belongs to any other wallet. |
    | `GAS_IN_USDT` | `true` | Pays gas in USD₮, so the wallet needs no CELO. |
-   | `ATTRIBUTION_CODE` | Optional | Your own ERC-8021 code, if you have one. Without it, the agent makes one from your repository's name, so your payments are never counted as Ilé's. |
+   | `ATTRIBUTION_CODE` | Optional | Your own ERC-8021 code, if you have one, such as `celo_1a2b3c4d5e6f`. Use only letters, digits and underscores, up to 32 characters; capitals are changed to lowercase. Without it, the agent makes one from your repository's name, so your payments are never counted as Ilé's. |
 
 ## 4. Describe your household
+
+Every edit and delete in this step is saved only when you commit it. After you change or delete a file on GitHub, select **Commit changes**, then **Commit changes** again in the box that opens. If you skip that, the change is lost and your agent still sees Ilé's records.
 
 1. In your fork, open `household.json` and select the pencil icon to edit it.
 2. Change it to your family. `household.example.json` shows every field. A bill can be `monthly` on a day of the month, or `once` on a date:
@@ -59,15 +61,16 @@ In your fork on GitHub, open **Settings**, then **Secrets and variables**, then 
    }
    ```
 
+   - Each `id` uses only lowercase letters, digits and dashes, such as `mum` or `school-fees`. A bill's `recipientId` must match a recipient's `id`.
    - `amountNgn` is the naira the person receives.
    - `maxUsdtPerPayout` and `maxUsdtPerMonth` cap what the agent can spend, in dollars, fee included.
    - `maxSpreadPct` is how far below the official exchange rate the agent may go. If a quote is worse, the agent skips that bill and tries again on its next run, four hours later.
    - A monthly bill whose day has already passed this month is paid on the agent's first run.
 
 3. Commit the change.
-4. Delete Ilé's records, so your agent starts with an empty ledger: `data/ledger.json`, `data/identity.json`, `docs/data/ledger.json` and `docs/data/identity.json`. Open each file, select the three-dot menu, then **Delete file**.
-5. In `docs/index.html`, delete the section that starts with `<section id="family"`, which holds AJ's family's messages, and the link to `#family` in the menu near the top. Then search the file for `AJ` and put your own name in its place. The figures and identity rows fill themselves in after your agent's first run.
-6. Delete the `docs/evidence` folder (AJ's family's screenshots) and `.github/workflows/probe.yml`, which checks Ilé's own website.
+4. Delete Ilé's records, so your agent starts with an empty ledger: `data/ledger.json`, `data/identity.json`, `docs/data/ledger.json` and `docs/data/identity.json`. Open each file, select the three-dot menu, then **Delete file**, then **Commit changes**.
+5. In `docs/index.html`, delete the section that starts with `<section id="family"`, which holds AJ's family's messages, and the link to `#family` in the menu near the top. Then search the file for `AJ` and put your own name in its place, and commit the change. The figures and identity rows fill themselves in after your agent's first run.
+6. Delete the `docs/evidence` folder (AJ's family's screenshots) and `.github/workflows/probe.yml`, which checks Ilé's own website. Commit each delete.
 
 ## 5. Turn it on
 

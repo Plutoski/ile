@@ -37,6 +37,12 @@ describe("running Ilé from a fork", () => {
   it("refuses a mistyped wallet or tag instead of running with it", async () => {
     await expect(load({ AGENT_ADDRESS: "0x123" })).rejects.toThrow(/invalid/);
     vi.unstubAllEnvs();
-    await expect(load({ ATTRIBUTION_CODE: "Celo Tag!" })).rejects.toThrow(/lowercase/);
+    await expect(load({ ATTRIBUTION_CODE: "Celo Tag!" })).rejects.toThrow(/letters, digits and underscores/);
+  });
+
+  it("accepts a tag or wallet typed in capitals", async () => {
+    const c = await load({ AGENT_ADDRESS: "0XF39FD6E51AAD88F6F4CE6AB8827279CFFFB92266".replace("0X", "0x"), ATTRIBUTION_CODE: " CELO_ABC123 " });
+    expect(c.AGENT_ADDRESS).toBe("0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266");
+    expect(c.ATTRIBUTION_CODE).toBe("celo_abc123");
   });
 });
