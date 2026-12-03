@@ -31,6 +31,8 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 
    The third ran on its own on 1 December: ₦2,500 for Eniola's transport ([swap](https://celoscan.io/tx/0xc911f2bc962e99fa3a742258400a26f20834ecb028559a491ba08ed69c9eae80), [transfer](https://celoscan.io/tx/0xc56a6720bd441c0d9199a8b88851657a725635045446168944c407e41d11b03a)). Her reply, with the 2,500 cNGN in her wallet: *"I just got the money for transportation, thank you so much AJ"* ([`docs/evidence/eniola-transport-received.jpg`](docs/evidence/eniola-transport-received.jpg)).
 
+   The fourth, ₦2,000 of household upkeep for Halimah on 3 December, was started by hand after GitHub skipped the scheduled runs that morning. The agent now runs every 15 minutes, so a skipped run costs minutes ([swap](https://celoscan.io/tx/0xc4ea79bde74cddaeecd6e0d3cf675d86a57975800641cd620b0cd7f21d2ace0d), [transfer](https://celoscan.io/tx/0x949cc4a225b950756ca098f14e7adada78ba015871367a5344c2af8a79b57181)). Her reply, with the 2,000 cNGN in her wallet: *"I just got the money for upkeep thank you so much"* ([`docs/evidence/halimah-upkeep-received.jpg`](docs/evidence/halimah-upkeep-received.jpg)).
+
 3. **Check it yourself, with no keys.** This rebuilds every payment in the ledger from the chain alone: who sent each transaction, whether it carries the tag, what went in and out of the swap, and what reached the recipient.
 
    ```bash
@@ -46,9 +48,9 @@ The Stablecoin Corridors track scores four things equally.
 
 | Criterion | Evidence |
 |---|---|
-| Execution quality | Three bills paid on Celo mainnet, two of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 260 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
+| Execution quality | Four bills paid on Celo mainnet, two of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 264 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
 | A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Textile's fee plus gas was about 0.17% of the first payment. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
-| Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: three Textile swaps and three cNGN transfers to three recipients, ₦7,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). Two more bills fall due on 3 and 5 December. |
+| Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: four Textile swaps and four cNGN transfers to three recipients, ₦9,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). The last bill falls due on 5 December. |
 | A named user who got a real job done | AJ, who funds the wallet, and three recipients outside the team: Halimah, Gbolahan and Eniola. Each confirmed their payment with a message and a wallet screenshot, under *See that it arrived* below. They sold the cNGN for naira peer to peer and paid the bills. |
 
 ### Words used here
@@ -131,8 +133,8 @@ Textile paid ₦1,440 per dollar, about 6% more than the official ₦1,360 the t
 **Working on mainnet**
 
 - ERC-8004 registration, tagged.
-- Three bills paid end to end, each confirmed by the person paid: ₦3,000 to Halimah on 26 November, ₦2,000 to Gbolahan on 29 November and ₦2,500 to Eniola on 1 December. The last two ran on schedule with no one involved.
-- Two more bills scheduled, on 3 and 5 December. The agent pays each one when it falls due.
+- Four bills paid end to end, each confirmed by the person paid: ₦3,000 to Halimah on 26 November, ₦2,000 to Gbolahan on 29 November, ₦2,500 to Eniola on 1 December and ₦2,000 to Halimah on 3 December. The second and third ran on schedule with no one involved; the fourth was started by hand after GitHub skipped the scheduled runs.
+- One more bill scheduled, on 5 December. The agent pays it when it falls due.
 
 **The first payout failed halfway, and was finished safely.** On the first live run the swap succeeded. The agent then checked its cNGN balance to see what arrived, and the public Celo node answered from a server one block behind, so it saw nothing new. The agent refused to record a payment it could not confirm and stopped. The 3,000 cNGN stayed in the agent's own wallet. That failure is still in the public log.
 
@@ -162,7 +164,7 @@ The fix has three parts:
 
 ```bash
 npm ci
-npm test                    # 260 tests: rules, schedules, tagging, swaps, recovery, crashes
+npm test                    # 264 tests: rules, schedules, tagging, swaps, recovery, crashes
 npm run agent -- status     # balances and what is due; needs AGENT_PRIVATE_KEY
 npm run agent -- run --dry-run   # prices every unpaid bill on Textile; moves nothing
 npm run agent -- run        # pays whatever is due
