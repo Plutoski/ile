@@ -6,7 +6,8 @@
     "test": "vitest run",
     "agent": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "verify": "tsx src/cli.ts verify"
+    "verify": "tsx src/cli.ts verify",
+    "build:setup": "node scripts/build-setup.mjs"
   },
   "keywords": [],
   "author": "",

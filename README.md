@@ -4,7 +4,7 @@
 
 Ilé is an agent that pays a Nigerian family's household bills in naira from US dollars held abroad. The name is Yoruba for home. It holds USD₮ on Celo, and on the day each bill is due it buys the exact naira amount as cNGN on Textile FX and sends it to the family member, inside spending limits the sender sets.
 
-It is used by one real family: AJ in Calgary, paying bills for his sister Halimah, his brother Gbolahan and his cousin Eniola in Nigeria. **Anyone can run it for their own family:** fork this repository and follow [RUN-YOUR-OWN.md](RUN-YOUR-OWN.md). It takes about 30 minutes, with no server and no code to write.
+It is used by one real family: AJ in Calgary, paying bills for his sister Halimah, his brother Gbolahan and his cousin Eniola in Nigeria. **Anyone can run it for their own family:** [the setup page](https://ile-family.pages.dev/setup.html) builds your family's `household.json` from a form, checked by the agent's own rules, then walks you through forking this repository. [RUN-YOUR-OWN.md](RUN-YOUR-OWN.md) has every step in detail. It takes about 30 minutes, with no server and no code to write.
 
 - Live page: https://ile-family.pages.dev
 - Mirror: https://ile-docs.vercel.app
@@ -48,8 +48,8 @@ The Stablecoin Corridors track scores four things equally.
 
 | Criterion | Evidence |
 |---|---|
-| Execution quality | Four bills paid on Celo mainnet, two of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 264 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
-| A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Textile's fee plus gas was about 0.17% of the first payment. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
+| Execution quality | Four bills paid on Celo mainnet, two of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 277 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
+| A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Any family can set up its own Ilé from [a form on the site](https://ile-family.pages.dev/setup.html), which builds its rule file in the browser with the agent's own checks. Textile's fee plus gas was about 0.17% of the first payment. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
 | Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: four Textile swaps and four cNGN transfers to three recipients, ₦9,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). The last bill falls due on 5 December. |
 | A named user who got a real job done | AJ, who funds the wallet, and three recipients outside the team: Halimah, Gbolahan and Eniola. Each confirmed their payment with a message and a wallet screenshot, under *See that it arrived* below. They sold the cNGN for naira peer to peer and paid the bills. |
 
@@ -164,7 +164,7 @@ The fix has three parts:
 
 ```bash
 npm ci
-npm test                    # 264 tests: rules, schedules, tagging, swaps, recovery, crashes
+npm test                    # 277 tests: rules, schedules, tagging, swaps, recovery, crashes
 npm run agent -- status     # balances and what is due; needs AGENT_PRIVATE_KEY
 npm run agent -- run --dry-run   # prices every unpaid bill on Textile; moves nothing
 npm run agent -- run        # pays whatever is due

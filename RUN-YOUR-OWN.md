@@ -2,6 +2,8 @@
 
 Ilé runs for one household: the one in `household.json`. This guide sets up a copy for yours. It takes about 30 minutes, needs no server and no coding, and runs for free on GitHub.
 
+**Quicker start:** [ile-family.pages.dev/setup.html](https://ile-family.pages.dev/setup.html) builds your `household.json` from a simple form, with the same checks the agent runs, and links each step below to the right page in your copy. It runs in your browser and sends nothing anywhere.
+
 When you finish, an agent with its own wallet pays each of your family's bills in naira (cNGN) on its date, within limits you set, and you get a public page that shows every payment.
 
 ## What you need
