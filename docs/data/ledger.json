@@ -91,9 +91,9 @@
         "swap": "0xc4ea79bde74cddaeecd6e0d3cf675d86a57975800641cd620b0cd7f21d2ace0d",
         "transfer": "0x949cc4a225b950756ca098f14e7adada78ba015871367a5344c2af8a79b57181"
       },
-      "status": "swapped",
+      "status": "paid",
       "createdAt": "2026-12-03T09:52:54.227Z",
-      "updatedAt": "2026-12-03T09:52:56.360Z",
+      "updatedAt": "2026-12-03T10:00:18.792Z",
       "sentAt": {
         "swap": "2026-12-03T09:52:54.339Z",
         "transfer": "2026-12-03T09:52:56.360Z"
