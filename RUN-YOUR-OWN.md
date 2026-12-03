@@ -64,7 +64,7 @@ Every edit and delete in this step is saved only when you commit it. After you c
    - Each `id` uses only lowercase letters, digits and dashes, such as `mum` or `school-fees`. A bill's `recipientId` must match a recipient's `id`.
    - `amountNgn` is the naira the person receives.
    - `maxUsdtPerPayout` and `maxUsdtPerMonth` cap what the agent can spend, in dollars, fee included.
-   - `maxSpreadPct` is how far below the official exchange rate the agent may go. If a quote is worse, the agent skips that bill and tries again on its next run, four hours later.
+   - `maxSpreadPct` is how far below the official exchange rate the agent may go. If a quote is worse, the agent skips that bill and tries again on its next run, 15 minutes later.
    - A monthly bill whose day has already passed this month is paid on the agent's first run.
 
 3. Commit the change.
@@ -81,7 +81,7 @@ GitHub turns off scheduled workflows in a fork until you turn them on.
 3. Select **Run workflow**, choose **dry-run**, and run it.
 
    The dry run asks Textile FX for a real price for each unpaid bill and checks it against your limits. It sends nothing. Every bill should say `would pay at`. A bill that says `REFUSE` gives the reason.
-4. From then on, the agent runs every four hours and pays each bill on its date, Lagos time. Each run writes what it did to `data/ledger.json`. GitHub sometimes starts scheduled runs an hour or so late.
+4. From then on, the agent runs every 15 minutes and pays each bill on its date, Lagos time. Each run writes what it did to `data/ledger.json`. GitHub sometimes starts scheduled runs late or skips them, so if a bill matters on a given day, start a run yourself: **Actions** → **agent** → **Run workflow** → **run**.
 
 ## 6. Optional: your public page and identity
 

@@ -38,7 +38,7 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
    npm ci && npm run verify
    ```
 
-4. **Watch it run.** The agent runs on [GitHub Actions](https://github.com/Plutoski/ile/actions/workflows/agent.yml) every four hours and commits its ledger back to [`data/ledger.json`](data/ledger.json). Every run's log is public.
+4. **Watch it run.** The agent runs on [GitHub Actions](https://github.com/Plutoski/ile/actions/workflows/agent.yml) every 15 minutes and commits its ledger back to [`data/ledger.json`](data/ledger.json). Every run's log is public.
 
 ### How Ilé meets the judging criteria
 
