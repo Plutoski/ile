@@ -73,6 +73,32 @@
         "transfer": "2026-12-01T02:29:28.542Z"
       },
       "transferNonce": 12
+    },
+    {
+      "billId": "halimah-upkeep",
+      "period": "once",
+      "recipientId": "halimah",
+      "recipient": "0x70Db9413327F370098DE8061BFd377b692De30E5",
+      "amountNgn": 2000,
+      "usdtSpent": "1387953",
+      "usdtFee": "277",
+      "cngnAmount": "2000000000",
+      "rate": 1440.970983887783,
+      "referenceRate": 1359.36993882,
+      "rfqId": "rfq_a8rWJ3lZGeqjlePM",
+      "txs": {
+        "approve": "0x50f1c668444bf7c7f9410d5c3a59fc0f84da1916eb67932e69ce59583bdb2a23",
+        "swap": "0xc4ea79bde74cddaeecd6e0d3cf675d86a57975800641cd620b0cd7f21d2ace0d",
+        "transfer": "0x949cc4a225b950756ca098f14e7adada78ba015871367a5344c2af8a79b57181"
+      },
+      "status": "swapped",
+      "createdAt": "2026-12-03T09:52:54.227Z",
+      "updatedAt": "2026-12-03T09:52:56.360Z",
+      "sentAt": {
+        "swap": "2026-12-03T09:52:54.339Z",
+        "transfer": "2026-12-03T09:52:56.360Z"
+      },
+      "transferNonce": 15
     }
   ],
   "decisions": [
@@ -82,7 +108,14 @@
       "period": "once",
       "action": "failed",
       "reason": "swap delivered 0 cNGN, expected 3000000000"
+    },
+    {
+      "at": "2026-12-03T09:52:56.444Z",
+      "billId": "halimah-upkeep",
+      "period": "once",
+      "action": "failed",
+      "reason": "Nonce provided for the transaction (15) is lower than the current nonce of the account."
     }
   ],
-  "lastNonce": 13
+  "lastNonce": 16
 }
