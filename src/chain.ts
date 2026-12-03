@@ -105,6 +105,9 @@ export function makePublicClient(rpcUrl = DEFAULT_RPC_URL): PublicClient {
   return createPublicClient({ chain: celo, transport: http(rpcUrl, { retryCount: 3, timeout: 30_000 }) }) as PublicClient;
 }
 
+/** Node answers that mean this exact transaction, or one with its nonce, already reached the network. */
+const ALREADY_SENT = /nonce (provided for the transaction \(\d+\) is lower than|too low)|already known|known transaction/i;
+
 export function makeChain({ account, rpcUrl = DEFAULT_RPC_URL, transport, gasInUsdt = false }: ChainOptions) {
   const conn = transport ?? http(rpcUrl, { retryCount: 3, timeout: 30_000 });
   const publicClient = createPublicClient({ chain: celo, transport: conn, pollingInterval: transport ? 10 : undefined }) as PublicClient;
@@ -153,6 +156,12 @@ export function makeChain({ account, rpcUrl = DEFAULT_RPC_URL, transport, gasInU
     let hash: Hash;
     try {
       hash = await broadcast(nonce);
+    } catch (e) {
+      // forno is load-balanced: a node can accept the transaction while the answer comes back as
+      // "nonce too low" or "already known" (on 3 Dec Halimah's transfer landed and the run still failed).
+      // The signed transaction's hash is on record, so let its receipt decide instead of failing the run.
+      if (reported === undefined || !ALREADY_SENT.test(e instanceof Error ? e.message : String(e))) throw e;
+      hash = reported;
     } finally {
       beforeBroadcast = undefined;
     }

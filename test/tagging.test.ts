@@ -12,7 +12,7 @@ import { account, MUM } from "./fixtures.js";
  * The agent's real chain client over a fake Celo node. The node mines every transaction at once,
  * and always reports a stale pending transaction count of 0, like a node that lags behind.
  */
-function agentOnFakeNode(gasInUsdt = false, opts: { loseReply?: boolean; replaceWith?: Hex; forgetReceipts?: boolean; failGasWhile?: () => boolean } = {}) {
+function agentOnFakeNode(gasInUsdt = false, opts: { loseReply?: boolean; answerAfterAccepting?: string; replaceWith?: Hex; forgetReceipts?: boolean; failGasWhile?: () => boolean } = {}) {
   const sent: Hex[] = [];
   const calls: string[] = [];
 
@@ -34,6 +34,7 @@ function agentOnFakeNode(gasInUsdt = false, opts: { loseReply?: boolean; replace
         case "eth_sendRawTransaction":
           sent.push(p[0]!);
           if (opts.loseReply) throw Object.assign(new Error("502 Bad Gateway"), { code: -32603 }); // accepted, then no answer
+          if (opts.answerAfterAccepting) throw Object.assign(new Error(opts.answerAfterAccepting), { code: -32000 }); // accepted, then an error
           return keccak256(p[0]!);
         case "eth_getTransactionReceipt": {
           if (opts.forgetReceipts && calls.filter((c) => c === "eth_getTransactionReceipt").length > 1) return null;
@@ -102,6 +103,19 @@ describe("the agent's transactions", () => {
     await expect(chain.transfer(TOKENS.CNGN, MUM, 5n, async (h) => { reported.push(h); })).rejects.toThrow();
     expect(sent).toHaveLength(1);
     expect(reported).toEqual([keccak256(sent[0]!)]);
+  });
+
+  it.each([
+    "Nonce provided for the transaction (15) is lower than the current nonce of the account.", // forno on 3 Dec
+    "nonce too low",
+    "already known",
+  ])("treat a transaction the node accepted as sent, even when it answers %j", async (answer) => {
+    const { chain, sent } = agentOnFakeNode(false, { answerAfterAccepting: answer });
+    const reported: Hex[] = [];
+    const hash = await chain.transfer(TOKENS.CNGN, MUM, 5n, async (h) => { reported.push(h); });
+    expect(sent).toHaveLength(1);
+    expect(hash).toBe(keccak256(sent[0]!));
+    expect(reported).toEqual([hash]);
   });
 
   it("refuse a receipt that belongs to a replacement transaction", async () => {
