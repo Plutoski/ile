@@ -99,6 +99,32 @@
         "transfer": "2026-12-03T09:52:56.360Z"
       },
       "transferNonce": 15
+    },
+    {
+      "billId": "gbolahan-airtime",
+      "period": "once",
+      "recipientId": "gbolahan",
+      "recipient": "0x456ce57362fBCF46138356f101AaB2e419F69812",
+      "amountNgn": 2000,
+      "usdtSpent": "1377823",
+      "usdtFee": "275",
+      "cngnAmount": "2000000000",
+      "rate": 1451.5652591080277,
+      "referenceRate": 1362.2997433199998,
+      "rfqId": "rfq_u2_tsTVQzMF9aazg",
+      "txs": {
+        "approve": "0x442b263970e3fd90dde7138b3e7a9af41f21d0e44c3c64d96e666e14a0e89ffb",
+        "swap": "0x2b38c6af9f92421ff6ffaa74e28baa2528d256170208b95c0fe26a1dd23d244e",
+        "transfer": "0x75dc0a47d89573fa664939e03277c5dd41ad73f3582dbd48f55e8dbe5cd17b44"
+      },
+      "status": "paid",
+      "createdAt": "2026-12-04T23:00:40.468Z",
+      "updatedAt": "2026-12-04T23:00:44.193Z",
+      "sentAt": {
+        "swap": "2026-12-04T23:00:40.662Z",
+        "transfer": "2026-12-04T23:00:42.916Z"
+      },
+      "transferNonce": 18
     }
   ],
   "decisions": [
@@ -117,5 +143,5 @@
       "reason": "Nonce provided for the transaction (15) is lower than the current nonce of the account."
     }
   ],
-  "lastNonce": 16
+  "lastNonce": 19
 }
