@@ -11,7 +11,7 @@ When you finish, an agent with its own wallet pays each of your family's bills i
 - A GitHub account.
 - A crypto wallet you can add a new account to, such as MetaMask.
 - USD₮ on the Celo network: one month of bills, plus about $0.01 of gas per bill. Ilé spends about $1.39 for each ₦2,000.
-- For each family member: a Celo wallet address that can hold cNGN, for example from MetaMask or MiniPay.
+- For each family member: a Celo wallet address that can hold cNGN, for example from MetaMask.
 
 ## 1. Copy the repository
 
