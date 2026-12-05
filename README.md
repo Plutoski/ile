@@ -1,6 +1,6 @@
 # Ilé
 
-![Ilé's live page: ₦3,000 delivered, one of five bills paid, with links to the swap, the delivery and the agent's identity](docs/screenshot.jpg)
+![Ilé's live page: ₦11,500 delivered, five of five bills paid, with links to the swap, the delivery and the agent's identity](docs/screenshot.jpg)
 
 Ilé is an agent that pays a Nigerian family's household bills in naira from US dollars held abroad. The name is Yoruba for home. It holds USD₮ on Celo, and on the day each bill is due it buys the exact naira amount as cNGN on Textile FX and sends it to the family member, inside spending limits the sender sets.
 
@@ -33,6 +33,8 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 
    The fourth, ₦2,000 of household upkeep for Halimah on 3 December, was started by hand after GitHub skipped the scheduled runs that morning. The agent now runs every 15 minutes, so a skipped run costs minutes ([swap](https://celoscan.io/tx/0xc4ea79bde74cddaeecd6e0d3cf675d86a57975800641cd620b0cd7f21d2ace0d), [transfer](https://celoscan.io/tx/0x949cc4a225b950756ca098f14e7adada78ba015871367a5344c2af8a79b57181)). Her reply, with the 2,000 cNGN in her wallet: *"I just got the money for upkeep thank you so much"* ([`docs/evidence/halimah-upkeep-received.jpg`](docs/evidence/halimah-upkeep-received.jpg)).
 
+   The fifth and last ran on its own at midnight on 5 December, Lagos time, the minute it fell due: ₦2,000 of airtime for Gbolahan ([swap](https://celoscan.io/tx/0x2b38c6af9f92421ff6ffaa74e28baa2528d256170208b95c0fe26a1dd23d244e), [transfer](https://celoscan.io/tx/0x75dc0a47d89573fa664939e03277c5dd41ad73f3582dbd48f55e8dbe5cd17b44)). His reply, with the 2,000 cNGN in his wallet: *"Hey bro, I got the money for airtime already"* ([`docs/evidence/gbolahan-airtime-received.jpg`](docs/evidence/gbolahan-airtime-received.jpg)).
+
 3. **Check it yourself, with no keys.** This rebuilds every payment in the ledger from the chain alone: who sent each transaction, whether it carries the tag, what went in and out of the swap, and what reached the recipient.
 
    ```bash
@@ -48,9 +50,9 @@ The Stablecoin Corridors track scores four things equally.
 
 | Criterion | Evidence |
 |---|---|
-| Execution quality | Four bills paid on Celo mainnet, two of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 277 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
+| Execution quality | All five bills paid on Celo mainnet, three of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 277 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
 | A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Any family can set up its own Ilé from [a form on the site](https://ile-family.pages.dev/setup.html), which builds its rule file in the browser with the agent's own checks. Textile's fee plus gas was about 0.17% of the first payment. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
-| Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: four Textile swaps and four cNGN transfers to three recipients, ₦9,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). The last bill falls due on 5 December. |
+| Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: five Textile swaps and five cNGN transfers to three recipients, ₦11,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). |
 | A named user who got a real job done | AJ, who funds the wallet, and three recipients outside the team: Halimah, Gbolahan and Eniola. Each confirmed their payment with a message and a wallet screenshot, under *See that it arrived* below. They sold the cNGN for naira peer to peer and paid the bills. |
 
 ### Words used here
@@ -133,8 +135,7 @@ Textile paid ₦1,440 per dollar, about 6% more than the official ₦1,360 the t
 **Working on mainnet**
 
 - ERC-8004 registration, tagged.
-- Four bills paid end to end, each confirmed by the person paid: ₦3,000 to Halimah on 26 November, ₦2,000 to Gbolahan on 29 November, ₦2,500 to Eniola on 1 December and ₦2,000 to Halimah on 3 December. The second and third ran on schedule with no one involved; the fourth was started by hand after GitHub skipped the scheduled runs.
-- One more bill scheduled, on 5 December. The agent pays it when it falls due.
+- All five bills paid end to end, each confirmed by the person paid: ₦3,000 to Halimah on 26 November, ₦2,000 to Gbolahan on 29 November, ₦2,500 to Eniola on 1 December, ₦2,000 to Halimah on 3 December and ₦2,000 to Gbolahan on 5 December. The second, third and fifth ran on schedule with no one involved; the fourth was started by hand after GitHub skipped the scheduled runs.
 
 **The first payout failed halfway, and was finished safely.** On the first live run the swap succeeded. The agent then checked its cNGN balance to see what arrived, and the public Celo node answered from a server one block behind, so it saw nothing new. The agent refused to record a payment it could not confirm and stopped. The 3,000 cNGN stayed in the agent's own wallet. That failure is still in the public log.
 

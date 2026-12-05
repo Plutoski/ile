@@ -18,6 +18,7 @@ The page at https://ile-family.pages.dev has its figures written in after every 
 - The same page is also at https://ile-docs.vercel.app, where Vercel's DDoS protection may answer scripted requests with a 403 challenge
 - Attribution tag on every transaction: celo_10e86a43fdc3 (ERC-8021)
 - Textile FX reactor (the only contract the agent lets spend its USD₮): 0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3
+- All five bills paid, ₦11,500 in total, 26 Nov to 5 Dec 2026; each recipient confirmed. Every payment is in the ledger above.
 - First payment, ₦3,000 to Halimah on 26 Nov 2026: approve 0x21f6e836f0f9b3dc2304ea0953c6d94d103eb2ce2640607a782c77dcff64b436, Textile swap 0x7e9690d4476337911440f899f30ac7597cc632e002b7f603f412e1fab1a65802, transfer 0x8ac50e58fa1f5e907cd0e9ccdc4b9b37da68e884e2ae1944c32f7f9a69afd966
 - Custody: the USD₮ sits in the agent wallet. One private key can move it. AJ holds it, and the agent uses it from a GitHub Actions secret.
 - Rules (enforced in the agent's code, not a smart contract): at most $3 per bill and $10 per month, never more than 3% below the official rate (two public feeds that track the CBN), only the family's listed wallets, only Textile's swap contract, never pays twice.
