@@ -75,8 +75,8 @@ The Stablecoin Corridors track scores four things equally.
 
 | Criterion | Evidence |
 |---|---|
-| Execution quality | All five bills paid on Celo mainnet, three of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 277 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` rebuilds every payment from the chain with no keys. |
-| A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Any family can set up its own Ilé from [a form on the site](https://ile-family.pages.dev/setup.html), which builds its rule file in the browser with the agent's own checks. Textile's fee plus gas was about 0.17% of the first payment. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
+| Execution quality | All five bills paid on Celo mainnet, three of them by the agent on its own schedule with no one watching ([ledger](data/ledger.json), [run logs](https://github.com/Plutoski/ile/actions/workflows/agent.yml)). 277 tests, including a crash test that stops a payment at 30 points under four kinds of network trouble. `npm run verify` checks all 14 transactions the ledger records against the chain, with no keys; [the output](#for-judges-five-minutes) is above. |
+| A clear value proposition | A family abroad sets each bill once, and the naira arrives on its due date at the market rate. Any family can set up its own Ilé from [a form on the site](https://ile-family.pages.dev/setup.html), which builds its rule file in the browser with the agent's own checks. All in, Textile's 0.02% fee plus gas for all three transactions, the last bill cost 0.50% of the dollars sent ([What it costs](#what-it-costs)). The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% ([Remittance Prices Worldwide, Q1 2025](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)). |
 | Early traction with tagged onchain activity | Every transaction carries `celo_10e86a43fdc3`: five Textile swaps and five cNGN transfers to three recipients, ₦11,500 in total, listed under [Payments](https://ile-family.pages.dev/#payments). |
 | A named user who got a real job done | AJ, who funds the wallet, and three recipients outside the team: Halimah, Gbolahan and Eniola. Each confirmed their payment with a message and a wallet screenshot, under *See that it arrived* below. They sold the cNGN for naira peer to peer and paid the bills. |
 
@@ -151,7 +151,15 @@ cNGN is a naira stablecoin, backed one to one by naira. In Nigeria it trades pee
 
 ## What it costs
 
-Textile's published taker fee on Celo is 2 basis points, 0.02% ([address book](https://fx-docs.textilecredit.com/protocol/address-book)), and that is what each payment paid: 0.000275 to 0.000416 USD₮ on swaps of $1.38 to $2.08. On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), cited in [a paper by IIM Bangalore researchers for the South African Reserve Bank's cross-border payments conference](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
+Two kinds of cost, shown separately, for the last bill (Gbolahan's ₦2,000 of airtime on 5 December, which took $1.38 of USD₮):
+
+| Cost | USD₮ | Share of the $1.38 |
+|---|---|---|
+| Textile's fee, its published 2 basis points on Celo ([address book](https://fx-docs.textilecredit.com/protocol/address-book)) | 0.000275 | 0.02% |
+| Gas for the approve, the swap and the transfer, paid in USD₮ ([approve](https://celoscan.io/tx/0x442b263970e3fd90dde7138b3e7a9af41f21d0e44c3c64d96e666e14a0e89ffb), [swap](https://celoscan.io/tx/0x2b38c6af9f92421ff6ffaa74e28baa2528d256170208b95c0fe26a1dd23d244e), [transfer](https://celoscan.io/tx/0x75dc0a47d89573fa664939e03277c5dd41ad73f3582dbd48f55e8dbe5cd17b44)) | 0.006619 | 0.48% |
+| **All in** | **0.006894** | **0.50%** |
+
+Every payment paid Textile the same 0.02%: 0.000275 to 0.000416 USD₮. The live page's "Textile's fee" figure is that fee alone; gas is extra. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), cited in [a paper by IIM Bangalore researchers for the South African Reserve Bank's cross-border payments conference](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
 
 Textile paid ₦1,440 per dollar, about 6% more than the official ₦1,360 the two rate sources gave. Ilé gets the market rate; it does not beat it.
 
