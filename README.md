@@ -10,7 +10,7 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 - Mirror: https://ile-docs.vercel.app
 - Data as JSON: [ledger](https://ile-family.pages.dev/data/ledger.json), [household](https://ile-family.pages.dev/data/household.json), [identity](https://ile-family.pages.dev/data/identity.json). The agent copies these into the site after every run.
 - Agent wallet: [`0x2E5b3E46Db5d842EF5be17867900C428E635eB51`](https://celoscan.io/address/0x2E5b3E46Db5d842EF5be17867900C428E635eB51)
-- ERC-8004 identity: [agent #10136](https://celoscan.io/tx/0xcaf4f0c291eb4d8808fd4ef40cc7ec67df85441f0a8197374a9ef1198e2d3195)
+- ERC-8004 identity: [agent #10136](https://celoscan.io/tx/0xcaf4f0c291eb4d8808fd4ef40cc7ec67df85441f0a8197374a9ef1198e2d3195) (the [registration](https://celoscan.io/tx/0xcaf4f0c291eb4d8808fd4ef40cc7ec67df85441f0a8197374a9ef1198e2d3195), and the [identity token](https://celoscan.io/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/10136) owned by the agent wallet)
 - Self Agent ID: [#237](https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237), a zero-knowledge proof that one real, verified person stands behind the agent wallet. Only "over 18" was disclosed.
 - Attribution tag on every transaction: `celo_10e86a43fdc3`
 - Built for Celo's Agents Open for Business hackathon, in the Stablecoin Corridors track with Textile FX
@@ -35,12 +35,37 @@ It is used by one real family: AJ in Calgary, paying bills for his sister Halima
 
    The fifth and last ran on its own at midnight on 5 December, Lagos time, the minute it fell due: ₦2,000 of airtime for Gbolahan ([swap](https://celoscan.io/tx/0x2b38c6af9f92421ff6ffaa74e28baa2528d256170208b95c0fe26a1dd23d244e), [transfer](https://celoscan.io/tx/0x75dc0a47d89573fa664939e03277c5dd41ad73f3582dbd48f55e8dbe5cd17b44)). His reply, with the 2,000 cNGN in his wallet: *"Hey bro, I got the money for airtime already"* ([`docs/evidence/gbolahan-airtime-received.jpg`](docs/evidence/gbolahan-airtime-received.jpg)).
 
-3. **Check it yourself, with no keys.** This rebuilds every payment in the ledger from the chain alone: who sent each transaction, whether it carries the tag, what went in and out of the swap, and what reached the recipient.
+3. **Check it yourself, with no keys.** This checks every transaction the ledger records against the chain, using public data only: who sent it, whether it carries the tag, what went in and out of the swap, and what reached the recipient. It checks what the ledger claims; it does not search the chain for transactions the ledger left out.
 
    ```bash
    git clone https://github.com/Plutoski/ile && cd ile
    npm ci && npm run verify
    ```
+
+   CI runs the tests and this check on every push. The output from [run #42](https://github.com/Plutoski/ile/actions/runs/47581007486/job/145865195123), after the last bill on 5 December:
+
+   ```text
+   Test Files  16 passed (16)
+        Tests  277 passed (277)
+
+   ok   halimah-electricity  swap      0x7e9690…5802
+   ok   halimah-electricity  transfer  0x8ac50e…d966
+   ok   gbolahan-data        approve   0x69c3ef…3649
+   ok   gbolahan-data        swap      0x796d69…ac60
+   ok   gbolahan-data        transfer  0x20293f…5e0f
+   ok   eniola-transport     approve   0xa23762…6b23
+   ok   eniola-transport     swap      0xc911f2…ae80
+   ok   eniola-transport     transfer  0xc56a67…b03a
+   ok   halimah-upkeep       approve   0x50f1c6…2a23
+   ok   halimah-upkeep       swap      0xc4ea79…ce0d
+   ok   halimah-upkeep       transfer  0x949cc4…7181
+   ok   gbolahan-airtime     approve   0x442b26…9ffb
+   ok   gbolahan-airtime     swap      0x2b38c6…244e
+   ok   gbolahan-airtime     transfer  0x75dc0a…7b44
+   14/14 transactions verified onchain
+   ```
+
+   That is 14 transactions for 5 bills, not 15. The first bill's approve, [0x21f6…b436](https://celoscan.io/tx/0x21f6e836f0f9b3dc2304ea0953c6d94d103eb2ce2640607a782c77dcff64b436) in the table above, is not in the ledger. That run stopped after the swap, and the recovery command that finished the payment found the swap on chain and recorded it as `recovered-from-chain`, without the approve that came before it. See *Status, including what went wrong* below.
 
 4. **Watch it run.** The agent runs on [GitHub Actions](https://github.com/Plutoski/ile/actions/workflows/agent.yml) every 15 minutes and commits its ledger back to [`data/ledger.json`](data/ledger.json). Every run's log is public.
 
@@ -68,7 +93,7 @@ The Stablecoin Corridors track scores four things equally.
 
 | Requirement | Where |
 |---|---|
-| A tagged Textile FX conversion on Celo mainnet, in a listed corridor, used in the product flow | USD₮ to cNGN swap [0x7e96…5802](https://celoscan.io/tx/0x7e9690d4476337911440f899f30ac7597cc632e002b7f603f412e1fab1a65802), bought to pay a bill. It calls Textile's reactor, [`0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3`](https://celoscan.io/address/0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3), which Celoscan shows without a name. Textile's API names this address in every firm quote, and the agent refuses a quote aimed at any other contract ([`src/payout.ts`](src/payout.ts)). |
+| A tagged Textile FX conversion on Celo mainnet, in a listed corridor, used in the product flow | USD₮ to cNGN swap [0x7e96…5802](https://celoscan.io/tx/0x7e9690d4476337911440f899f30ac7597cc632e002b7f603f412e1fab1a65802), bought to pay a bill. It calls Textile's reactor, [`0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3`](https://celoscan.io/address/0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3), which Celoscan shows without a name. Textile's own [address book](https://fx-docs.textilecredit.com/protocol/address-book) lists it as the LimitOrderReactor on Celo (chain 42220). Textile's API names this address in every firm quote, and the agent refuses a quote aimed at any other contract ([`src/payout.ts`](src/payout.ts)). |
 | A local-stablecoin payment that reaches a recipient outside the team | 3,000 cNGN to Halimah, [0x8ac5…d966](https://celoscan.io/tx/0x8ac50e58fa1f5e907cd0e9ccdc4b9b37da68e884e2ae1944c32f7f9a69afd966) |
 | An ERC-8004 identity, registered from the agent wallet | Agent #10136, [0xcaf4…3195](https://celoscan.io/tx/0xcaf4f0c291eb4d8808fd4ef40cc7ec67df85441f0a8197374a9ef1198e2d3195). The agent card is at [ile-family.pages.dev/agent.json](https://ile-family.pages.dev/agent.json), the address registered on chain, with a copy at [ile-docs.vercel.app/agent.json](https://ile-docs.vercel.app/agent.json) |
 | Recommended: Self Agent ID | [#237](https://celoscan.io/nft/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944/237), owned by the agent wallet itself. The agent's key signed the challenge in GitHub Actions ([`src/self.ts`](src/self.ts)); AJ scanned his passport in the Self app. The wallet sent no transaction for it. To check it, open the registry's [Read Contract tab](https://celoscan.io/address/0xaC3DF9ABf80d0F5c020C06B04Cced27763355944#readContract) and call `getAgentId` with `0x0000000000000000000000002e5b3e46db5d842ef5be17867900c428e635eb51`, the agent's address padded to 32 bytes. It returns 237. `npm run agent -- self-status` does the same check. |
@@ -126,7 +151,7 @@ cNGN is a naira stablecoin, backed one to one by naira. In Nigeria it trades pee
 
 ## What it costs
 
-On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), cited in [a paper by IIM Bangalore researchers for the South African Reserve Bank's cross-border payments conference](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
+Textile's published taker fee on Celo is 2 basis points, 0.02% ([address book](https://fx-docs.textilecredit.com/protocol/address-book)), and that is what each payment paid: 0.000275 to 0.000416 USD₮ on swaps of $1.38 to $2.08. On the first payment, Textile's fee was 0.000416 USD₮ and the swap's gas, paid in USD₮, was about 0.0031. Together that is about 0.17% of the $2.08 spent. The World Bank puts the average cost of sending $200 to sub-Saharan Africa at 8.78% in early 2025 ([Remittance Prices Worldwide](https://remittanceprices.worldbank.org/), cited in [a paper by IIM Bangalore researchers for the South African Reserve Bank's cross-border payments conference](https://www.resbank.co.za/content/dam/sarb/what-we-do/payments-and-settlements/cross-border-payments-conference/documents/paper-cost-patterns-remittance.pdf)).
 
 Textile paid ₦1,440 per dollar, about 6% more than the official ₦1,360 the two rate sources gave. Ilé gets the market rate; it does not beat it.
 

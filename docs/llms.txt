@@ -26,5 +26,5 @@ The page at https://ile-family.pages.dev has its figures written in after every 
 ## Check it
 
 - [Source code](https://github.com/Plutoski/ile)
-- Rebuild every payment from the chain: `git clone https://github.com/Plutoski/ile && cd ile && npm ci && npm run verify`
+- Check every transaction in the ledger against the chain, with no keys: `git clone https://github.com/Plutoski/ile && cd ile && npm ci && npm run verify`
 - [Agent runs on GitHub Actions](https://github.com/Plutoski/ile/actions/workflows/agent.yml)
